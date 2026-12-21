@@ -1,0 +1,22 @@
+# Path of Building (downloaded separately, see README) and the compiled host
+atlas/pob/
+atlas/engine/luahost.exe
+# Working files of the engine and of the runs
+atlas/data/engines/
+atlas/data/runs/
+atlas/data/progress.json
+atlas/data/*_prima_*.jsonl
+atlas/prova_*
+atlas/*__*
+atlas/atlas_abilita.csv
+atlas/atlas_anomalie.csv
+atlas/atlas_panoramica.md
+__pycache__/
+*.pyc
+# Files that atlas.py writes in the current folder
+/*__*.md
+/*__*.xml
+/*__*.txt
+/prova_*
+/atlas_*.md
+/atlas_*.csv

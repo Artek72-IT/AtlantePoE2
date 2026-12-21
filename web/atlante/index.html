@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlante di Path of Exile 2</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="head">
+  <div>
+    <h1>Atlante delle combinazioni <span class="tag">Path of Exile 2</span></h1>
+    <p class="sub" id="updated">Lo script della pagina non è partito: il browser lo ha bloccato.</p>
+  </div>
+</header>
+
+<section class="tiles" aria-label="Riepilogo">
+  <div class="tile"><span class="label">Combinazioni calcolate</span><strong id="tCombos">—</strong><span class="note" id="tCombosNote"></span></div>
+  <div class="tile"><span class="label">Abilità di danno</span><strong id="tSkills">—</strong><span class="note">con l'equipaggiamento di riferimento</span></div>
+  <div class="tile"><span class="label">Ascendenze</span><strong id="tAsc">—</strong><span class="note" id="tClasses"></span></div>
+  <div class="tile"><span class="label">Abilità revisionate</span><strong id="tReviews">—</strong><span class="note" id="tReviewsNote"></span></div>
+</section>
+
+<section class="card" id="compute" aria-labelledby="computeTitle">
+  <div class="card-head">
+    <h2 id="computeTitle">Calcolo</h2>
+    <span class="state-pill" id="runState">—</span>
+  </div>
+  <div class="compute-form" id="computeForm">
+    <label class="field">Classe <select id="cClass"><option value="">Tutte</option></select></label>
+    <label class="field">Ascendenza <select id="cAsc"><option value="">Tutte</option></select></label>
+    <label class="field">Arma <select id="cGear"><option value="">Tutte</option></select></label>
+    <label class="field">Tipo <select id="cTag"><option value="">Tutti</option></select></label>
+    <label class="field">Abilità <select id="cSkill"><option value="">Tutte</option></select></label>
+    <label class="field">Motori <select id="cJobs"></select></label>
+    <label class="field" title="Punti dell'albero passivo: livello + 23. 113 è il livello 90 dell'Atlante di riferimento; con altri punti si crea un Atlante a parte.">Punti <input type="number" id="cPoints" min="24" max="123" step="1" value="113"></label>
+    <label class="field check"><input type="checkbox" id="cRedo"> Ricalcola le abilità sistemate</label>
+    <label class="field check" title="Rifà le combinazioni scelte anche se sono già nell'Atlante, per esempio dopo una correzione del motore"><input type="checkbox" id="cForce"> Ricalcola anche quelle già calcolate</label>
+    <button type="button" class="primary" id="cStart">Calcola…</button>
+    <button type="button" class="danger" id="cStop" hidden>Ferma</button>
+  </div>
+  <p class="note" id="computeNote">Le combinazioni già calcolate vengono saltate, salvo con «Ricalcola anche quelle già calcolate». Il Manager chiede conferma prima di avviare.</p>
+  <p class="note" id="computeEstimate"></p>
+  <div class="progress" id="progressBox" hidden>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="note" id="progressText"></span>
+  </div>
+  <details id="outputBox" hidden><summary>Uscita del calcolo</summary><pre class="output" id="runOutput"></pre></details>
+</section>
+
+<label class="field points-view" id="pointsView" hidden>Albero a <select id="vPoints"></select></label>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-view="map" aria-selected="true">Mappa</button>
+  <button role="tab" data-view="skill">Per abilità</button>
+  <button role="tab" data-view="asc">Per ascendenza</button>
+  <button role="tab" data-view="cards">Schede</button>
+  <button role="tab" data-view="reviews">Revisioni</button>
+</nav>
+
+<section class="card view" id="view-map">
+  <div class="card-head">
+    <h2>Ogni abilità con ogni ascendenza</h2>
+    <span class="filters">
+      <label class="field">Armi <select id="mapGear"></select></label>
+      <label class="field">Tipo <select id="mapTag"></select></label>
+    </span>
+  </div>
+  <p class="note">Il colore è il danno in percentuale della migliore ascendenza per la stessa abilità: in una riga l'equipaggiamento è lo stesso, quindi il confronto è equo. Righe diverse, con armi diverse, non si confrontano. Un clic apre la scheda dell'abilità.</p>
+  <div class="legend"><span>0%</span><span class="ramp"></span><span>100% (la migliore)</span><span class="cell-missing"></span><span>non calcolata</span></div>
+  <div class="heat" id="heat"></div>
+</section>
+
+<section class="card view" id="view-skill" hidden>
+  <div class="card-head">
+    <h2 id="skillTitle">Abilità</h2>
+    <label class="field">Abilità <select id="skillSelect"></select></label>
+  </div>
+  <p class="note" id="skillNote"></p>
+  <div id="skillBars" class="bars"></div>
+  <div id="skillDetail"></div>
+</section>
+
+<section class="card view" id="view-asc" hidden>
+  <div class="card-head">
+    <h2 id="ascTitle">Ascendenza</h2>
+    <label class="field">Ascendenza <select id="ascSelect"></select></label>
+  </div>
+  <p class="note">Per ogni abilità: la posizione di questa ascendenza fra tutte e la sua percentuale rispetto alla migliore. Ordinate dalla posizione migliore.</p>
+  <table class="table" id="ascTable"><thead><tr><th>Abilità</th><th>Armi</th><th class="num">Posizione</th><th class="num">% della migliore</th><th class="num">DPS</th><th class="num">EHP</th><th>Albero (poeplanner)</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="card view" id="view-cards" hidden>
+  <h2>Schede</h2>
+  <p class="note" id="cardsNote"></p>
+  <div class="cards-layout"><ul class="card-list" id="cardList"></ul><article class="md" id="cardBody"></article></div>
+</section>
+
+<section class="card view" id="view-reviews" hidden>
+  <h2>Revisioni</h2>
+  <p class="note">I verdetti dei revisori sulle abilità che il calcolo automatico non gestisce bene. Le abilità sistemate vengono ricalcolate alla prossima esecuzione dell'Atlante.</p>
+  <table class="table" id="reviewTable"><thead><tr><th>Abilità</th><th>Verdetto</th><th>Nota</th></tr></thead><tbody></tbody></table>
+</section>
+
+<footer class="foot note">Numeri calcolati con Path of Building (PoE2) e un equipaggiamento di riferimento uguale per tutti; il gioco può differire. Progetto non ufficiale, non affiliato a Grinding Gear Games né a Path of Building.</footer>
+</body>
+</html>

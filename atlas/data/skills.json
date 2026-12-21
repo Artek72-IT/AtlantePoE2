@@ -1,0 +1,2403 @@
+{
+ "classes": [
+  {
+   "ascendancies": [
+    "Oracle",
+    "Shaman"
+   ],
+   "name": "Druid"
+  },
+  {
+   "ascendancies": [
+    "Knight",
+    "Master at Arms"
+   ],
+   "name": "Duelist"
+  },
+  {
+   "ascendancies": [
+    "Amazon",
+    "Ritualist",
+    "Spirit Walker"
+   ],
+   "name": "Huntress"
+  },
+  {
+   "ascendancies": [
+    "Gemling Legionnaire",
+    "Tactician",
+    "Witchhunter"
+   ],
+   "name": "Mercenary"
+  },
+  {
+   "ascendancies": [
+    "Acolyte of Chayula",
+    "Invoker",
+    "Martial Artist"
+   ],
+   "name": "Monk"
+  },
+  {
+   "ascendancies": [
+    "Deadeye",
+    "Pathfinder"
+   ],
+   "name": "Ranger"
+  },
+  {
+   "ascendancies": [
+    "Assassin",
+    "Infiltrator"
+   ],
+   "name": "Shadow"
+  },
+  {
+   "ascendancies": [
+    "Chronomancer",
+    "Disciple of Varashta",
+    "Stormweaver"
+   ],
+   "name": "Sorceress"
+  },
+  {
+   "ascendancies": [
+    "Smith of Kitava",
+    "Titan",
+    "Warbringer"
+   ],
+   "name": "Warrior"
+  },
+  {
+   "ascendancies": [
+    "Abyssal Lich",
+    "Blood Mage",
+    "Infernalist",
+    "Lich"
+   ],
+   "name": "Witch"
+  }
+ ],
+ "skills": [
+  {
+   "skill": "Alchemist's Boon",
+   "gear": "caster",
+   "tags": "Persistent, Aura",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Ancestral Cry",
+   "gear": "mace",
+   "tags": "Attack, Buff, Trigger, Melee, Slam, Projectile, AoE, Fire, Duration, Nova, Conditional",
+   "weapon": "Any Melee Martial Weapon or Unarmed",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Ancestral Warrior Totem",
+   "gear": "mace",
+   "tags": "Attack, Melee, AoE, Duration, Conditional, Meta",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Arc",
+   "gear": "caster",
+   "tags": "Projectile, Lightning, Chaining, Repeatable",
+   "weapon": null,
+   "damage": 727.69886363636,
+   "error": null
+  },
+  {
+   "skill": "Arcane Parry",
+   "gear": "mace",
+   "tags": "Attack, Persistent, Trigger, Melee, AoE, Physical, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Archmage",
+   "gear": "caster",
+   "tags": "Persistent, Lightning",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Arctic Armour",
+   "gear": "caster",
+   "tags": "Spell, Persistent, Sustained, Cold, Staged",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Arctic Howl",
+   "gear": "talisman",
+   "tags": "Shapeshift, Buff, Werewolf, AoE, Cold, Duration, Nova",
+   "weapon": "Talisman",
+   "damage": 15.946502057613,
+   "error": null
+  },
+  {
+   "skill": "Armour Breaker",
+   "gear": "mace",
+   "tags": "Melee, Strike, AoE, Physical",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 427.73717036598,
+   "error": null
+  },
+  {
+   "skill": "Armour Piercing Rounds",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, Physical",
+   "weapon": "Crossbow",
+   "damage": 458.92830935875,
+   "error": null
+  },
+  {
+   "skill": "Artillery Ballista",
+   "gear": "crossbow",
+   "tags": "Totem, Projectile, AoE, Sustained, Duration",
+   "weapon": "Crossbow",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Attrition",
+   "gear": "caster",
+   "tags": "Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Ball Lightning",
+   "gear": "caster",
+   "tags": "Projectile, AoE, Sustained, Lightning, Duration, Chaining, Repeatable",
+   "weapon": null,
+   "damage": 651.275,
+   "error": null
+  },
+  {
+   "skill": "Barkskin",
+   "gear": "caster",
+   "tags": "Persistent, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Barrage",
+   "gear": "spear",
+   "tags": "Buff",
+   "weapon": "Spear, Bow",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Barrier Invocation",
+   "gear": "caster",
+   "tags": "Persistent, Trigger, Invocation, Meta",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Berserk",
+   "gear": "caster",
+   "tags": "Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Blade Conduit",
+   "gear": "sword",
+   "tags": "Sword, AoE, Lightning, Duration, Nova",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 104.04614109848,
+   "error": null
+  },
+  {
+   "skill": "Blade Plunge",
+   "gear": "sword",
+   "tags": "Sword, Trigger, Melee, AoE, Sustained, Physical, Duration, Channelling",
+   "weapon": "Two Hand Sword",
+   "damage": 112.2809249861,
+   "error": null
+  },
+  {
+   "skill": "Blade Vortex",
+   "gear": "dagger",
+   "tags": "AoE, Sustained, Physical, Duration, Channelling",
+   "weapon": "Dagger",
+   "damage": 9.45426015625,
+   "error": null
+  },
+  {
+   "skill": "Blade of Night",
+   "gear": "dagger",
+   "tags": "Trigger, Melee, Strike, AoE, Duration, Remnant",
+   "weapon": "Dagger",
+   "damage": 164.81560264474,
+   "error": null
+  },
+  {
+   "skill": "Blasphemy",
+   "gear": "caster",
+   "tags": "Persistent, AoE, Aura, Meta",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Blink",
+   "gear": "caster",
+   "tags": "Spell, Persistent, Travel",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Blood Hunt",
+   "gear": "spear",
+   "tags": "Melee, Strike, AoE, Physical, Payoff",
+   "weapon": "Spear",
+   "damage": 397.43231583059,
+   "error": null
+  },
+  {
+   "skill": "Blood Rage",
+   "gear": "caster",
+   "tags": "Conditional",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Bloodhound's Mark",
+   "gear": "mace",
+   "tags": "Attack, Trigger, AoE, Physical, Duration, Payoff",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Bloodied Blade",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, AoE, Physical, Channelling",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 249.48893609112,
+   "error": null
+  },
+  {
+   "skill": "Bone Cage",
+   "gear": "caster",
+   "tags": "AoE, Physical, Duration, Nova, Repeatable, Bone",
+   "weapon": null,
+   "damage": 1756.2333616797,
+   "error": null
+  },
+  {
+   "skill": "Bone Offering",
+   "gear": "caster",
+   "tags": "Buff, AoE, Physical, Duration, Bone",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Boneshatter",
+   "gear": "mace",
+   "tags": "Melee, Strike, AoE",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 672.54468412684,
+   "error": null
+  },
+  {
+   "skill": "Bonestorm",
+   "gear": "caster",
+   "tags": "Projectile, AoE, Physical, Channelling, Bone",
+   "weapon": null,
+   "damage": 921.54169867524,
+   "error": null
+  },
+  {
+   "skill": "Briarpatch",
+   "gear": "caster",
+   "tags": "Spell, Persistent, AoE, Sustained, Physical, Duration, Plant",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Cast on Critical",
+   "gear": "caster",
+   "tags": "Persistent, Trigger, Meta",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Cast on Dodge",
+   "gear": "caster",
+   "tags": "Persistent, Trigger, Meta",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Cast on Elemental Ailment",
+   "gear": "caster",
+   "tags": "Persistent, Trigger, Lightning, Cold, Fire, Meta",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Cast on Minion Death",
+   "gear": "minion",
+   "tags": "Minion, Persistent, Trigger, Meta",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Charge Regulation",
+   "gear": "caster",
+   "tags": "Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Charged Slash",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, Projectile, AoE, Lightning",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 329.44300221743,
+   "error": null
+  },
+  {
+   "skill": "Charged Staff",
+   "gear": "quarterstaff",
+   "tags": "Attack, Buff, AoE, Lightning, Duration, Conditional",
+   "weapon": "Quarterstaff",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Cloak of Darkness",
+   "gear": "caster",
+   "tags": "Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Cluster Grenade",
+   "gear": "crossbow",
+   "tags": "Projectile, AoE, Grenade, Fire",
+   "weapon": "Crossbow",
+   "damage": 91.248593346848,
+   "error": null
+  },
+  {
+   "skill": "Cluster Trap",
+   "gear": "trap",
+   "tags": "Trigger, Trap, Projectile, AoE, Physical, Hazard",
+   "weapon": null,
+   "damage": 214.9091245824,
+   "error": null
+  },
+  {
+   "skill": "Cobra Lash",
+   "gear": "dagger",
+   "tags": "Projectile, Chaos",
+   "weapon": "Dagger",
+   "damage": 231.16089470567,
+   "error": null
+  },
+  {
+   "skill": "Combat Frenzy",
+   "gear": "caster",
+   "tags": "Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Comet",
+   "gear": "caster",
+   "tags": "AoE, Cold, Repeatable",
+   "weapon": null,
+   "damage": 1141.1822916667,
+   "error": null
+  },
+  {
+   "skill": "Concussive Trap",
+   "gear": "trap",
+   "tags": "Trigger, Trap, AoE, Duration, Payoff, Hazard, Wind",
+   "weapon": null,
+   "damage": 359.88646268218,
+   "error": null
+  },
+  {
+   "skill": "Contagion",
+   "gear": "caster",
+   "tags": "AoE, Chaos, Duration, Repeatable",
+   "weapon": null,
+   "damage": 379.73,
+   "error": null
+  },
+  {
+   "skill": "Contingency Plan",
+   "gear": "trap",
+   "tags": "Trap, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Convalescence",
+   "gear": "caster",
+   "tags": "Buff, Persistent, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Cross Slash",
+   "gear": "talisman",
+   "tags": "Shapeshift, Werewolf, Melee, AoE",
+   "weapon": "Talisman",
+   "damage": 269.07188755923,
+   "error": null
+  },
+  {
+   "skill": "Cull The Weak",
+   "gear": "spear",
+   "tags": "Melee, Strike, AoE",
+   "weapon": "Spear",
+   "damage": 461.13618697408,
+   "error": null
+  },
+  {
+   "skill": "Cyclone",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Duration, Channelling, Wind",
+   "weapon": "Dual Swords, Two Hand Sword",
+   "damage": 251.02673148731,
+   "error": null
+  },
+  {
+   "skill": "Dark Effigy",
+   "gear": "caster",
+   "tags": "Spell, Projectile, AoE, Chaos, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Defiance Banner",
+   "gear": "caster",
+   "tags": "Buff, Persistent, AoE, Aura, Duration, Conditional",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Despair",
+   "gear": "caster",
+   "tags": "AoE, Chaos, Duration, Curse, Repeatable",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Detonate",
+   "gear": "caster",
+   "tags": "Detonator",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Detonate Dead",
+   "gear": "caster",
+   "tags": "AoE, Physical, Fire, Detonator, Repeatable",
+   "weapon": null,
+   "damage": 16126.580193491,
+   "error": null
+  },
+  {
+   "skill": "Detonating Arrow",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Fire, Channelling, Detonator, Staged, Repeatable",
+   "weapon": "Bow",
+   "damage": 358.21233418549,
+   "error": null
+  },
+  {
+   "skill": "Devour",
+   "gear": "talisman",
+   "tags": "Shapeshift, Wyvern, Melee, Slam, AoE",
+   "weapon": "Talisman",
+   "damage": 1132.5728148922,
+   "error": null
+  },
+  {
+   "skill": "Disengage",
+   "gear": "spear",
+   "tags": "Melee, Strike, AoE, Travel",
+   "weapon": "Spear",
+   "damage": 266.00581064825,
+   "error": null
+  },
+  {
+   "skill": "Dread Banner",
+   "gear": "caster",
+   "tags": "Buff, Persistent, AoE, Aura, Duration, Conditional",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Duplicity",
+   "gear": "caster",
+   "tags": "Trigger, Melee, AoE, Duration, Channelling, Remnant",
+   "weapon": "Dagger & Parrying Shield, Dual Daggers",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Earthquake",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 221.54806135924,
+   "error": null
+  },
+  {
+   "skill": "Earthrend",
+   "gear": "sword",
+   "tags": "Sword, Trigger, Melee, AoE, Sustained, Duration",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 172.91262447859,
+   "error": null
+  },
+  {
+   "skill": "Earthshatter",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE, Duration",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 294.28438618927,
+   "error": null
+  },
+  {
+   "skill": "Echoing Strikes",
+   "gear": "sword",
+   "tags": "Buff, Sword, Conditional",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Eclipse",
+   "gear": "mace",
+   "tags": "Buff, Conditional",
+   "weapon": "Any Martial Weapon, Unarmed",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Electrocuting Arrow",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Lightning, Duration, Repeatable",
+   "weapon": "Bow",
+   "damage": 581.05826378552,
+   "error": null
+  },
+  {
+   "skill": "Electrocution Trap",
+   "gear": "trap",
+   "tags": "Trigger, Trap, AoE, Lightning, Hazard",
+   "weapon": null,
+   "damage": 331.165209375,
+   "error": null
+  },
+  {
+   "skill": "Elemental Conflux",
+   "gear": "caster",
+   "tags": "Persistent, Lightning, Cold, Fire, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Elemental Invocation",
+   "gear": "caster",
+   "tags": "Persistent, Trigger, Lightning, Cold, Fire, Invocation, Meta",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Elemental Sundering",
+   "gear": "spear",
+   "tags": "Melee, AoE, Lightning, Cold, Fire, Nova, Payoff",
+   "weapon": "Spear",
+   "damage": 58.596299063667,
+   "error": null
+  },
+  {
+   "skill": "Elemental Weakness",
+   "gear": "caster",
+   "tags": "AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Ember Fusillade",
+   "gear": "caster",
+   "tags": "Projectile, AoE, Fire, Duration, Repeatable",
+   "weapon": null,
+   "damage": 1659.6260970745,
+   "error": null
+  },
+  {
+   "skill": "Emergency Reload",
+   "gear": "crossbow",
+   "tags": "",
+   "weapon": "Crossbow",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Enfeeble",
+   "gear": "caster",
+   "tags": "AoE, Duration, Curse, Repeatable",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Engage",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, AoE, Payoff",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 336.61205663088,
+   "error": null
+  },
+  {
+   "skill": "Entangle",
+   "gear": "caster",
+   "tags": "AoE, Sustained, Physical, Duration, Repeatable, Plant",
+   "weapon": null,
+   "damage": 349.44280972085,
+   "error": null
+  },
+  {
+   "skill": "Escape Shot",
+   "gear": "bow",
+   "tags": "Trigger, Projectile, AoE, Cold, Fragment",
+   "weapon": "Bow",
+   "damage": 361.71466524281,
+   "error": null
+  },
+  {
+   "skill": "Essence Drain",
+   "gear": "caster",
+   "tags": "Projectile, Chaos, Duration, Repeatable",
+   "weapon": null,
+   "damage": 1260.59375,
+   "error": null
+  },
+  {
+   "skill": "Eternal Rage",
+   "gear": "caster",
+   "tags": "Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Ethereal Knives",
+   "gear": "dagger",
+   "tags": "Projectile, Physical, Chaos",
+   "weapon": "Dagger",
+   "damage": 49.463910413254,
+   "error": null
+  },
+  {
+   "skill": "Eviscerate",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, AoE, Physical, Conditional",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 1185.9557978653,
+   "error": null
+  },
+  {
+   "skill": "Explosive Grenade",
+   "gear": "crossbow",
+   "tags": "Projectile, AoE, Grenade, Fire, Detonator",
+   "weapon": "Crossbow",
+   "damage": 267.29524462669,
+   "error": null
+  },
+  {
+   "skill": "Explosive Shot",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Fire, Detonator",
+   "weapon": "Crossbow",
+   "damage": 342.57486128433,
+   "error": null
+  },
+  {
+   "skill": "Explosive Spear",
+   "gear": "spear",
+   "tags": "Projectile, AoE, Fire, Duration, Detonator, Repeatable",
+   "weapon": "Spear",
+   "damage": 175.63907418925,
+   "error": null
+  },
+  {
+   "skill": "Eye of Winter",
+   "gear": "caster",
+   "tags": "Projectile, Cold",
+   "weapon": null,
+   "damage": 35.525,
+   "error": null
+  },
+  {
+   "skill": "Falling Thunder",
+   "gear": "quarterstaff",
+   "tags": "Melee, Slam, Projectile, AoE, Lightning",
+   "weapon": "Quarterstaff",
+   "damage": 737.68407540904,
+   "error": null
+  },
+  {
+   "skill": "Fangs of Frost",
+   "gear": "spear",
+   "tags": "Melee, Strike, AoE, Cold, Duration",
+   "weapon": "Spear",
+   "damage": 437.24972040803,
+   "error": null
+  },
+  {
+   "skill": "Feral Invocation",
+   "gear": "talisman",
+   "tags": "Persistent, Invocation, Meta",
+   "weapon": "Talisman",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Ferocious Roar",
+   "gear": "talisman",
+   "tags": "Shapeshift, Bear, AoE, Nova, Meta",
+   "weapon": "Talisman",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Fire Trap",
+   "gear": "trap",
+   "tags": "Trigger, Trap, AoE, Fire, Detonator, Hazard",
+   "weapon": null,
+   "damage": 560.725790625,
+   "error": null
+  },
+  {
+   "skill": "Fireball",
+   "gear": "caster",
+   "tags": "Projectile, AoE, Fire, Repeatable",
+   "weapon": null,
+   "damage": 728.91251085267,
+   "error": null
+  },
+  {
+   "skill": "Firestorm",
+   "gear": "caster",
+   "tags": "AoE, Sustained, Fire, Duration, Repeatable, Storm",
+   "weapon": null,
+   "damage": 1805.9735444943,
+   "error": null
+  },
+  {
+   "skill": "Flame Breath",
+   "gear": "talisman",
+   "tags": "Shapeshift, Wyvern, AoE, Sustained, Fire, Duration, Channelling, Detonator",
+   "weapon": "Talisman",
+   "damage": 32.325594580879,
+   "error": null
+  },
+  {
+   "skill": "Flame Wall",
+   "gear": "caster",
+   "tags": "AoE, Fire, Duration, Repeatable",
+   "weapon": null,
+   "damage": 60.551066709077,
+   "error": null
+  },
+  {
+   "skill": "Flameblast",
+   "gear": "caster",
+   "tags": "AoE, Fire, Channelling, Nova, Staged",
+   "weapon": null,
+   "damage": 1137.78,
+   "error": null
+  },
+  {
+   "skill": "Flash Grenade",
+   "gear": "crossbow",
+   "tags": "Projectile, AoE, Grenade",
+   "weapon": "Crossbow",
+   "damage": 160.84984231916,
+   "error": null
+  },
+  {
+   "skill": "Flicker Strike",
+   "gear": "quarterstaff",
+   "tags": "Melee, Strike, AoE",
+   "weapon": "Quarterstaff",
+   "damage": 630.27315198018,
+   "error": null
+  },
+  {
+   "skill": "Forge Hammer",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE, Fire, Duration",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 194.66132597192,
+   "error": null
+  },
+  {
+   "skill": "Fortifying Cry",
+   "gear": "shield_mace",
+   "tags": "Attack, Trigger, Melee, AoE, Physical, Duration, Nova",
+   "weapon": "Armoured Shield",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Fragmentation Rounds",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Payoff, Merging",
+   "weapon": "Crossbow",
+   "damage": 44.966653744526,
+   "error": null
+  },
+  {
+   "skill": "Freezing Mark",
+   "gear": "caster",
+   "tags": "Buff, Cold, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Freezing Salvo",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Cold, Repeatable",
+   "weapon": "Bow",
+   "damage": 258.71724003125,
+   "error": null
+  },
+  {
+   "skill": "Freezing Trap",
+   "gear": "trap",
+   "tags": "Trigger, Trap, Projectile, AoE, Cold, Hazard, Fragment",
+   "weapon": null,
+   "damage": 428.65497675,
+   "error": null
+  },
+  {
+   "skill": "Frost Bomb",
+   "gear": "caster",
+   "tags": "AoE, Cold, Duration, Orb, Remnant",
+   "weapon": null,
+   "damage": 141.49458874459,
+   "error": null
+  },
+  {
+   "skill": "Frost Darts",
+   "gear": "caster",
+   "tags": "Projectile, AoE, Cold, Payoff, Repeatable",
+   "weapon": null,
+   "damage": 183.625,
+   "error": null
+  },
+  {
+   "skill": "Frost Wall",
+   "gear": "caster",
+   "tags": "AoE, Cold, Duration",
+   "weapon": null,
+   "damage": 160.23476523477,
+   "error": null
+  },
+  {
+   "skill": "Frostbolt",
+   "gear": "caster",
+   "tags": "Projectile, AoE, Cold, Repeatable",
+   "weapon": null,
+   "damage": 589.3125,
+   "error": null
+  },
+  {
+   "skill": "Frozen Locus",
+   "gear": "quarterstaff",
+   "tags": "Melee, AoE, Cold, Duration",
+   "weapon": "Quarterstaff",
+   "damage": 104.70368674391,
+   "error": null
+  },
+  {
+   "skill": "Furious Slam",
+   "gear": "talisman",
+   "tags": "Shapeshift, Bear, Melee, Slam, AoE, Duration",
+   "weapon": "Talisman",
+   "damage": 516.86625104523,
+   "error": null
+  },
+  {
+   "skill": "Fury of the Mountain",
+   "gear": "talisman",
+   "tags": "Shapeshift, Bear, Melee, Slam, AoE, Sustained, Fire, Duration, Channelling",
+   "weapon": "Talisman",
+   "damage": 215.17210103055,
+   "error": null
+  },
+  {
+   "skill": "Galvanic Rounds",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Lightning",
+   "weapon": "Crossbow",
+   "damage": 749.8810946155,
+   "error": null
+  },
+  {
+   "skill": "Gas Arrow",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Fire, Chaos, Duration, Repeatable",
+   "weapon": "Bow",
+   "damage": 98.42277716094,
+   "error": null
+  },
+  {
+   "skill": "Gas Grenade",
+   "gear": "crossbow",
+   "tags": "Projectile, AoE, Grenade, Fire, Chaos, Duration",
+   "weapon": "Crossbow",
+   "damage": 70.261025645596,
+   "error": null
+  },
+  {
+   "skill": "Gathering Storm",
+   "gear": "quarterstaff",
+   "tags": "Melee, AoE, Lightning, Duration, Channelling, Travel",
+   "weapon": "Quarterstaff",
+   "damage": 1015.1199262883,
+   "error": null
+  },
+  {
+   "skill": "Ghost Dance",
+   "gear": "caster",
+   "tags": "Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Glacial Bolt",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Cold, Duration",
+   "weapon": "Crossbow",
+   "damage": 138.64422631288,
+   "error": null
+  },
+  {
+   "skill": "Glacial Cascade",
+   "gear": "quarterstaff",
+   "tags": "Melee, AoE, Cold, Payoff",
+   "weapon": "Quarterstaff",
+   "damage": 261.02349,
+   "error": null
+  },
+  {
+   "skill": "Glacial Lance",
+   "gear": "spear",
+   "tags": "Projectile, AoE, Cold, Duration, Repeatable",
+   "weapon": "Spear",
+   "damage": 382.9397008381,
+   "error": null
+  },
+  {
+   "skill": "Gladiator's Prowess",
+   "gear": "caster",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Physical, Duration, Channelling",
+   "weapon": "Dual Swords",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Grim Bargain",
+   "gear": "caster",
+   "tags": "Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Grim Feast",
+   "gear": "minion",
+   "tags": "Spell, Minion, Persistent, Remnant",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Haemorrhage",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, AoE, Physical, Payoff",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 153.87757398538,
+   "error": null
+  },
+  {
+   "skill": "Hailstorm Rounds",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Sustained, Cold",
+   "weapon": "Crossbow",
+   "damage": 298.39705045432,
+   "error": null
+  },
+  {
+   "skill": "Hammer of the Gods",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE, Duration, Conditional",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 3801.5210784821,
+   "error": null
+  },
+  {
+   "skill": "Hand of Chayula",
+   "gear": "quarterstaff",
+   "tags": "Melee, Strike, AoE, Chaos, Meta",
+   "weapon": "Quarterstaff",
+   "damage": 674,
+   "error": null
+  },
+  {
+   "skill": "Herald of Ash",
+   "gear": "mace",
+   "tags": "Buff, Persistent, AoE, Fire, Herald",
+   "weapon": "Any Martial Weapon",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Herald of Blood",
+   "gear": "mace",
+   "tags": "Attack, Persistent, AoE, Physical, Herald, Payoff",
+   "weapon": "Any Martial Weapon",
+   "damage": 164.52340178153,
+   "error": null
+  },
+  {
+   "skill": "Herald of Ice",
+   "gear": "mace",
+   "tags": "Attack, Persistent, AoE, Cold, Herald, Payoff",
+   "weapon": "Any Martial Weapon",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Herald of Plague",
+   "gear": "mace",
+   "tags": "Persistent, Chaos, Herald",
+   "weapon": "Any Martial Weapon",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Herald of Thunder",
+   "gear": "mace",
+   "tags": "Attack, Persistent, AoE, Lightning, Herald, Payoff",
+   "weapon": "Any Martial Weapon",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Hexblast",
+   "gear": "caster",
+   "tags": "AoE, Chaos, Payoff, Repeatable",
+   "weapon": null,
+   "damage": 1926.66875,
+   "error": null
+  },
+  {
+   "skill": "High Velocity Rounds",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, Physical, Duration, Payoff",
+   "weapon": "Crossbow",
+   "damage": 682.11069411186,
+   "error": null
+  },
+  {
+   "skill": "Ice Nova",
+   "gear": "caster",
+   "tags": "AoE, Cold, Duration, Nova, Repeatable",
+   "weapon": null,
+   "damage": 429.45,
+   "error": null
+  },
+  {
+   "skill": "Ice Shards",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Sustained, Cold, Duration, Hazard",
+   "weapon": "Crossbow",
+   "damage": 236.61413772171,
+   "error": null
+  },
+  {
+   "skill": "Ice Shot",
+   "gear": "bow",
+   "tags": "Projectile, Cold, Repeatable",
+   "weapon": "Bow",
+   "damage": 554.83571486096,
+   "error": null
+  },
+  {
+   "skill": "Ice Strike",
+   "gear": "quarterstaff",
+   "tags": "Melee, Strike, AoE, Cold",
+   "weapon": "Quarterstaff",
+   "damage": 681.06129,
+   "error": null
+  },
+  {
+   "skill": "Ice-Tipped Arrows",
+   "gear": "spear",
+   "tags": "Attack, Buff, Trigger, Projectile, AoE, Cold, Duration, Fragment",
+   "weapon": "Spear, Bow",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Incendiary Shot",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Fire, Merging",
+   "weapon": "Crossbow",
+   "damage": 42.363850997132,
+   "error": null
+  },
+  {
+   "skill": "Incinerate",
+   "gear": "caster",
+   "tags": "AoE, Sustained, Fire, Duration, Channelling",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Infernal Cry",
+   "gear": "caster",
+   "tags": "Warcry, Trigger, AoE, Fire, Duration, Nova",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Intimidate",
+   "gear": "mace",
+   "tags": "Attack, Trigger, Melee, AoE, Nova",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Iron Ward",
+   "gear": "caster",
+   "tags": "Persistent, AoE, Physical, Nova",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Jagged Edge",
+   "gear": "caster",
+   "tags": "Persistent, Duration",
+   "weapon": "Any Melee Martial Weapon",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Killing Palm",
+   "gear": "quarterstaff",
+   "tags": "Melee, Strike, AoE, Physical",
+   "weapon": "Quarterstaff",
+   "damage": 698.95010597872,
+   "error": null
+  },
+  {
+   "skill": "Leap Slam",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE, Travel, Payoff",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 1461.4749203864,
+   "error": null
+  },
+  {
+   "skill": "Lightning Arrow",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Lightning, Chaining, Repeatable",
+   "weapon": "Bow",
+   "damage": 432.22265882206,
+   "error": null
+  },
+  {
+   "skill": "Lightning Conduit",
+   "gear": "caster",
+   "tags": "AoE, Lightning, Payoff",
+   "weapon": null,
+   "damage": 299.77864583333,
+   "error": null
+  },
+  {
+   "skill": "Lightning Rod",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Sustained, Lightning, Duration, Repeatable",
+   "weapon": "Bow",
+   "damage": 223.469835225,
+   "error": null
+  },
+  {
+   "skill": "Lightning Spear",
+   "gear": "spear",
+   "tags": "Projectile, AoE, Lightning, Repeatable",
+   "weapon": "Spear",
+   "damage": 323.65477073657,
+   "error": null
+  },
+  {
+   "skill": "Lightning Warp",
+   "gear": "caster",
+   "tags": "AoE, Lightning, Duration, Remnant, Repeatable",
+   "weapon": null,
+   "damage": 1187.4225,
+   "error": null
+  },
+  {
+   "skill": "Lingering Illusion",
+   "gear": "caster",
+   "tags": "Persistent, Duration, Remnant",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Living Bomb",
+   "gear": "caster",
+   "tags": "AoE, Fire, Duration, Remnant",
+   "weapon": null,
+   "damage": 1300.585,
+   "error": null
+  },
+  {
+   "skill": "Lunar Assault",
+   "gear": "talisman",
+   "tags": "Shapeshift, Werewolf, Melee, Strike, AoE, Cold",
+   "weapon": "Talisman",
+   "damage": 298.63829933437,
+   "error": null
+  },
+  {
+   "skill": "Lunar Blessing",
+   "gear": "talisman",
+   "tags": "Attack, Shapeshift, Buff, Werewolf, Trigger, AoE, Cold, Duration",
+   "weapon": "Talisman",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Magma Barrier",
+   "gear": "mace",
+   "tags": "Attack, Persistent, Trigger, Melee, AoE, Fire",
+   "weapon": "Any Shield",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Magnetic Salvo",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Lightning",
+   "weapon": "Bow",
+   "damage": 134.99691603125,
+   "error": null
+  },
+  {
+   "skill": "Mana Remnants",
+   "gear": "caster",
+   "tags": "Persistent, Remnant",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Mana Tempest",
+   "gear": "caster",
+   "tags": "Buff, Lightning, Storm",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Mantra of Destruction",
+   "gear": "quarterstaff",
+   "tags": "Buff, Chaos, Conditional",
+   "weapon": "Quarterstaff",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Molten Blast",
+   "gear": "mace",
+   "tags": "Projectile, AoE, Fire",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 470.02837761517,
+   "error": null
+  },
+  {
+   "skill": "Molten Forge",
+   "gear": "mace",
+   "tags": "Trigger, Melee, Slam, AoE, Sustained, Fire, Duration",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 187.8893544488,
+   "error": null
+  },
+  {
+   "skill": "Mortar Cannon",
+   "gear": "crossbow",
+   "tags": "Grenade, Duration, Meta",
+   "weapon": "Crossbow",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Nightmare",
+   "gear": "dagger",
+   "tags": "Melee, Strike, AoE, Duration, Conditional",
+   "weapon": "Dagger",
+   "damage": 90.575514061164,
+   "error": null
+  },
+  {
+   "skill": "Null Trap",
+   "gear": "trap",
+   "tags": "Trigger, Trap, AoE, Chaos, Duration, Remnant, Hazard",
+   "weapon": null,
+   "damage": 1276.51899375,
+   "error": null
+  },
+  {
+   "skill": "Oil Barrage",
+   "gear": "talisman",
+   "tags": "Shapeshift, Wyvern, Projectile, AoE, Sustained, Duration, Channelling",
+   "weapon": "Talisman",
+   "damage": 2139.1452961942,
+   "error": null
+  },
+  {
+   "skill": "Oil Grenade",
+   "gear": "crossbow",
+   "tags": "Projectile, AoE, Grenade, Fire, Duration",
+   "weapon": "Crossbow",
+   "damage": 201.70570226822,
+   "error": null
+  },
+  {
+   "skill": "Orb of Storms",
+   "gear": "caster",
+   "tags": "AoE, Sustained, Lightning, Duration, Chaining, Orb, Remnant, Repeatable",
+   "weapon": null,
+   "damage": 454.609375,
+   "error": null
+  },
+  {
+   "skill": "Overwhelming Presence",
+   "gear": "caster",
+   "tags": "Persistent, Aura",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Pain Offering",
+   "gear": "caster",
+   "tags": "Buff, AoE, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Perfect Strike",
+   "gear": "mace",
+   "tags": "Melee, Strike, AoE, Fire, Channelling",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 763.82956306373,
+   "error": null
+  },
+  {
+   "skill": "Perforate",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Physical, Duration",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 395.70280410289,
+   "error": null
+  },
+  {
+   "skill": "Permafrost Bolts",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Cold, Merging",
+   "weapon": "Crossbow",
+   "damage": 50.718723956003,
+   "error": null
+  },
+  {
+   "skill": "Pestilent Volley",
+   "gear": "dagger",
+   "tags": "Projectile, AoE, Chaos, Duration, Payoff",
+   "weapon": "Dagger",
+   "damage": 37.719501955078,
+   "error": null
+  },
+  {
+   "skill": "Plague Bearer",
+   "gear": "caster",
+   "tags": "Persistent, AoE, Physical, Chaos, Nova",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Plasma Blast",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Lightning, Channelling",
+   "weapon": "Crossbow",
+   "damage": 1756.2486625124,
+   "error": null
+  },
+  {
+   "skill": "Poison Trap",
+   "gear": "trap",
+   "tags": "Trigger, Trap, AoE, Fire, Chaos, Duration, Hazard",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Poisonburst Arrow",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Chaos, Duration, Repeatable",
+   "weapon": "Bow",
+   "damage": 551.96525928455,
+   "error": null
+  },
+  {
+   "skill": "Pounce",
+   "gear": "talisman",
+   "tags": "Minion, Shapeshift, Werewolf, Trigger, Melee, Slam, AoE, Mark, Duration, Travel, Meta",
+   "weapon": "Talisman",
+   "damage": 153.07825845946,
+   "error": null
+  },
+  {
+   "skill": "Primal Strikes",
+   "gear": "spear",
+   "tags": "Melee, Strike, AoE, Lightning, Payoff",
+   "weapon": "Spear",
+   "damage": 386.81124861605,
+   "error": null
+  },
+  {
+   "skill": "Profane Ritual",
+   "gear": "caster",
+   "tags": "AoE, Chaos, Duration, Repeatable",
+   "weapon": null,
+   "damage": 2637.0933333333,
+   "error": null
+  },
+  {
+   "skill": "Projected Mirage",
+   "gear": "spear",
+   "tags": "Persistent, Trigger, Duration, Meta",
+   "weapon": "Spear, Bow, Crossbow",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Raging Spirits",
+   "gear": "minion",
+   "tags": "Minion, Persistent, Fire, Duration, Undead",
+   "weapon": null,
+   "damage": 384.28986363822,
+   "error": null
+  },
+  {
+   "skill": "Rain of Arrows",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Sustained",
+   "weapon": "Bow",
+   "damage": 1910.3655851881,
+   "error": null
+  },
+  {
+   "skill": "Rain of Steel",
+   "gear": "sword",
+   "tags": "Sword, Trigger, Melee, Projectile, AoE, Sustained, Duration, Conditional",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 902.46975896812,
+   "error": null
+  },
+  {
+   "skill": "Raise Zombie",
+   "gear": "minion",
+   "tags": "Physical, Duration, Undead",
+   "weapon": null,
+   "damage": 234.1173738113,
+   "error": null
+  },
+  {
+   "skill": "Rake",
+   "gear": "spear",
+   "tags": "Melee, Strike, AoE, Physical",
+   "weapon": "Spear",
+   "damage": 178.77508553611,
+   "error": null
+  },
+  {
+   "skill": "Rampage",
+   "gear": "talisman",
+   "tags": "Shapeshift, Bear, Melee, Slam, AoE, Sustained, Channelling, Travel",
+   "weapon": "Talisman",
+   "damage": 875.89525179657,
+   "error": null
+  },
+  {
+   "skill": "Rapid Assault",
+   "gear": "spear",
+   "tags": "Melee, Strike, AoE, Physical, Duration",
+   "weapon": "Spear",
+   "damage": 31.209072218206,
+   "error": null
+  },
+  {
+   "skill": "Rapid Shot",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, Fire",
+   "weapon": "Crossbow",
+   "damage": 1046.4262748156,
+   "error": null
+  },
+  {
+   "skill": "Ravenous Swarm",
+   "gear": "minion",
+   "tags": "Minion, Persistent, Physical, Chaos, Duration",
+   "weapon": null,
+   "damage": 698.91698570326,
+   "error": null
+  },
+  {
+   "skill": "Reaper's Invocation",
+   "gear": "caster",
+   "tags": "Persistent, Trigger, Invocation, Meta",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Rending Dash",
+   "gear": "sword",
+   "tags": "Sword, Melee, AoE, Physical, Travel, Payoff",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 115.29287884218,
+   "error": null
+  },
+  {
+   "skill": "Resonating Shield",
+   "gear": "shield_mace",
+   "tags": "Attack, Melee, AoE, Sustained, Physical, Channelling",
+   "weapon": "Armoured Shield",
+   "damage": 80.452019254566,
+   "error": null
+  },
+  {
+   "skill": "Rhoa Mount",
+   "gear": "minion",
+   "tags": "Buff, Companion, Persistent",
+   "weapon": null,
+   "damage": 987.49897357299,
+   "error": null
+  },
+  {
+   "skill": "Rolling Magma",
+   "gear": "talisman",
+   "tags": "Shapeshift, Wyvern, Projectile, AoE, Fire, Detonator",
+   "weapon": "Talisman",
+   "damage": 517.46235649115,
+   "error": null
+  },
+  {
+   "skill": "Rolling Slam",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 133.75886323702,
+   "error": null
+  },
+  {
+   "skill": "Sacrifice",
+   "gear": "minion",
+   "tags": "Minion, Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Sand Scour",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Duration, Channelling",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 336.61205663088,
+   "error": null
+  },
+  {
+   "skill": "Sandblast",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Physical, Duration, Conditional",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 149.58248781331,
+   "error": null
+  },
+  {
+   "skill": "Savage Fury",
+   "gear": "caster",
+   "tags": "Persistent, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Scavenged Plating",
+   "gear": "caster",
+   "tags": "Persistent, Physical, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Scrap Collector",
+   "gear": "caster",
+   "tags": "Persistent, Remnant",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Seething Metal",
+   "gear": "sword",
+   "tags": "Buff, Sword, Persistent, Trigger, Projectile, AoE, Duration",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Seismic Cry",
+   "gear": "caster",
+   "tags": "AoE, Physical, Nova",
+   "weapon": null,
+   "damage": 8.9441359136374,
+   "error": null
+  },
+  {
+   "skill": "Shadow Assault",
+   "gear": "dagger",
+   "tags": "Melee, Strike, AoE, Duration",
+   "weapon": "Dagger",
+   "damage": 142.48494594118,
+   "error": null
+  },
+  {
+   "skill": "Shadow Extraction",
+   "gear": "dagger",
+   "tags": "Melee, Strike, AoE, Duration",
+   "weapon": "Dagger",
+   "damage": 130.44460004598,
+   "error": null
+  },
+  {
+   "skill": "Shard Scavenger",
+   "gear": "crossbow",
+   "tags": "Persistent, Physical, Lightning, Cold, Fire, Duration",
+   "weapon": "Crossbow",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Shattering Palm",
+   "gear": "quarterstaff",
+   "tags": "Trigger, Melee, Strike, AoE, Cold",
+   "weapon": "Quarterstaff",
+   "damage": 176.375,
+   "error": null
+  },
+  {
+   "skill": "Shield Charge",
+   "gear": "shield_mace",
+   "tags": "Attack, Melee, AoE, Physical, Channelling, Travel",
+   "weapon": "Armoured Shield",
+   "damage": 36.82363473671,
+   "error": null
+  },
+  {
+   "skill": "Shield Wall",
+   "gear": "shield_mace",
+   "tags": "Melee, AoE, Physical, Duration",
+   "weapon": "Armoured Shield",
+   "damage": 299.77541926796,
+   "error": null
+  },
+  {
+   "skill": "Shock and Awe",
+   "gear": "sword",
+   "tags": "Attack, Buff, Sword, Projectile, Lightning, Duration, Conditional",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Shockburst Shards",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, Lightning, Chaining, Payoff, Merging",
+   "weapon": "Crossbow",
+   "damage": 51.560916789221,
+   "error": null
+  },
+  {
+   "skill": "Shockchain Arrow",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Lightning, Duration, Chaining, Payoff, Repeatable",
+   "weapon": "Bow",
+   "damage": 264.85490918765,
+   "error": null
+  },
+  {
+   "skill": "Shockwave Totem",
+   "gear": "mace",
+   "tags": "Totem, Melee, Slam, AoE, Duration, Nova",
+   "weapon": "Any Martial Weapon",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Shroud",
+   "gear": "dagger",
+   "tags": "Melee, AoE, Duration, Travel",
+   "weapon": "Dagger",
+   "damage": 6.3009731542626,
+   "error": null
+  },
+  {
+   "skill": "Siege Ballista",
+   "gear": "crossbow",
+   "tags": "Totem, Projectile, AoE, Sustained, Fire, Duration, Repeatable",
+   "weapon": "Crossbow",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Siege Cascade",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Sustained",
+   "weapon": "Crossbow",
+   "damage": 94.71134971741,
+   "error": null
+  },
+  {
+   "skill": "Siphon Elements",
+   "gear": "caster",
+   "tags": "Persistent, Lightning, Cold, Fire, Remnant",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Siphoning Strike",
+   "gear": "quarterstaff",
+   "tags": "Melee, Strike, AoE, Lightning, Payoff",
+   "weapon": "Quarterstaff",
+   "damage": 731.90355401015,
+   "error": null
+  },
+  {
+   "skill": "Skeletal Arsonist",
+   "gear": "minion",
+   "tags": "Persistent, Fire, Detonator, Undead",
+   "weapon": null,
+   "damage": 273.45582748061,
+   "error": null
+  },
+  {
+   "skill": "Skeletal Brute",
+   "gear": "minion",
+   "tags": "Warcry, Persistent, Physical, Payoff, Undead",
+   "weapon": null,
+   "damage": 881.19942720427,
+   "error": null
+  },
+  {
+   "skill": "Skeletal Cleric",
+   "gear": "minion",
+   "tags": "Persistent, Undead",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Skeletal Frost Mage",
+   "gear": "minion",
+   "tags": "Persistent, Cold, Undead",
+   "weapon": null,
+   "damage": 305.3388,
+   "error": null
+  },
+  {
+   "skill": "Skeletal Reaver",
+   "gear": "minion",
+   "tags": "Persistent, Physical, Undead",
+   "weapon": null,
+   "damage": 159.66297030253,
+   "error": null
+  },
+  {
+   "skill": "Skeletal Sniper",
+   "gear": "minion",
+   "tags": "Persistent, Physical, Fire, Chaos, Undead",
+   "weapon": null,
+   "damage": 374.12916318423,
+   "error": null
+  },
+  {
+   "skill": "Skeletal Storm Mage",
+   "gear": "minion",
+   "tags": "Persistent, Lightning, Undead",
+   "weapon": null,
+   "damage": 399.1144,
+   "error": null
+  },
+  {
+   "skill": "Skewer",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, Physical, Travel",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 607.46703672051,
+   "error": null
+  },
+  {
+   "skill": "Slicing Winds",
+   "gear": "sword",
+   "tags": "Attack, Buff, Sword, AoE, Physical, Duration, Conditional",
+   "weapon": "One Hand Sword, Two Hand Sword",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Snap",
+   "gear": "caster",
+   "tags": "AoE, Lightning, Cold, Fire, Payoff, Remnant, Repeatable",
+   "weapon": null,
+   "damage": 1316.1675,
+   "error": null
+  },
+  {
+   "skill": "Snipe",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Cold, Channelling, Payoff, Repeatable",
+   "weapon": "Bow",
+   "damage": 298.84463407555,
+   "error": null
+  },
+  {
+   "skill": "Sniper's Mark",
+   "gear": "caster",
+   "tags": "Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Soul Extraction",
+   "gear": "caster",
+   "tags": "AoE, Sustained, Chaos, Duration, Channelling",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Soul Offering",
+   "gear": "caster",
+   "tags": "Buff, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Spark",
+   "gear": "caster",
+   "tags": "Projectile, Lightning, Duration, Repeatable",
+   "weapon": null,
+   "damage": 403.88392857143,
+   "error": null
+  },
+  {
+   "skill": "Spear of Solaris",
+   "gear": "spear",
+   "tags": "Projectile, AoE, Sustained, Fire, Conditional",
+   "weapon": "Spear",
+   "damage": 340.02290349707,
+   "error": null
+  },
+  {
+   "skill": "Spearfield",
+   "gear": "spear",
+   "tags": "Melee, AoE, Sustained, Duration, Hazard",
+   "weapon": "Spear",
+   "damage": 64.39733267097,
+   "error": null
+  },
+  {
+   "skill": "Spell Totem",
+   "gear": "caster",
+   "tags": "Spell, Duration, Conditional, Meta",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Spiral Volley",
+   "gear": "bow",
+   "tags": "Projectile, Sustained",
+   "weapon": "Bow",
+   "damage": 232.64583978838,
+   "error": null
+  },
+  {
+   "skill": "Spirits of Solerai",
+   "gear": "caster",
+   "tags": "Buff, Persistent, AoE, Fire, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Staggering Palm",
+   "gear": "quarterstaff",
+   "tags": "Buff, Melee, Strike, Projectile, AoE, Physical, Duration, Wind",
+   "weapon": "Quarterstaff",
+   "damage": 562.43933307654,
+   "error": null
+  },
+  {
+   "skill": "Stampede",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE, Duration, Travel",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 224.42998736066,
+   "error": null
+  },
+  {
+   "skill": "Storm Lance",
+   "gear": "spear",
+   "tags": "Projectile, AoE, Sustained, Lightning, Duration, Repeatable",
+   "weapon": "Spear",
+   "damage": 138.33853925686,
+   "error": null
+  },
+  {
+   "skill": "Storm Wave",
+   "gear": "quarterstaff",
+   "tags": "Melee, AoE, Lightning",
+   "weapon": "Quarterstaff",
+   "damage": 671.87347452792,
+   "error": null
+  },
+  {
+   "skill": "Stormblast Bolts",
+   "gear": "crossbow",
+   "tags": "Ammunition, Projectile, AoE, Lightning, Duration",
+   "weapon": "Crossbow",
+   "damage": 122.11284330195,
+   "error": null
+  },
+  {
+   "skill": "Stormcaller Arrow",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Lightning, Duration, Repeatable",
+   "weapon": "Bow",
+   "damage": 97.284770395313,
+   "error": null
+  },
+  {
+   "skill": "Sunder",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE, Duration, Payoff",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 2318.6661840045,
+   "error": null
+  },
+  {
+   "skill": "Supercharged Slam",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE, Channelling, Staged",
+   "weapon": "Two Hand Mace",
+   "damage": 2099.46733919,
+   "error": null
+  },
+  {
+   "skill": "Tame Beast",
+   "gear": "caster",
+   "tags": "Companion, Persistent, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Tempest Bell",
+   "gear": "quarterstaff",
+   "tags": "Melee, AoE, Sustained, Duration, Conditional",
+   "weapon": "Quarterstaff",
+   "damage": 197.26174582552,
+   "error": null
+  },
+  {
+   "skill": "Tempest Flurry",
+   "gear": "quarterstaff",
+   "tags": "Melee, Strike, AoE, Lightning",
+   "weapon": "Quarterstaff",
+   "damage": 455.540995,
+   "error": null
+  },
+  {
+   "skill": "Temporal Chains",
+   "gear": "caster",
+   "tags": "AoE, Duration, Curse, Repeatable",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Thrashing Vines",
+   "gear": "caster",
+   "tags": "AoE, Sustained, Physical, Duration, Plant",
+   "weapon": null,
+   "damage": 483.13294166843,
+   "error": null
+  },
+  {
+   "skill": "Thunderous Leap",
+   "gear": "spear",
+   "tags": "Melee, Slam, AoE, Lightning, Detonator, Travel",
+   "weapon": "Spear",
+   "damage": 518.98988770438,
+   "error": null
+  },
+  {
+   "skill": "Thunderstorm",
+   "gear": "caster",
+   "tags": "AoE, Sustained, Lightning, Duration, Storm",
+   "weapon": null,
+   "damage": 394.035,
+   "error": null
+  },
+  {
+   "skill": "Time of Need",
+   "gear": "caster",
+   "tags": "Persistent",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Tornado",
+   "gear": "caster",
+   "tags": "AoE, Physical, Lightning, Cold, Fire, Duration, Wind, Storm",
+   "weapon": null,
+   "damage": 886.08,
+   "error": null
+  },
+  {
+   "skill": "Tornado Shot",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Physical, Duration, Repeatable, Wind",
+   "weapon": "Bow",
+   "damage": 276.89388427256,
+   "error": null
+  },
+  {
+   "skill": "Toxic Domain",
+   "gear": "spear",
+   "tags": "Attack, AoE, Physical, Chaos, Duration, Plant",
+   "weapon": "Spear, Bow, Crossbow",
+   "damage": 30.861370384398,
+   "error": null
+  },
+  {
+   "skill": "Toxic Growth",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Chaos, Repeatable, Plant",
+   "weapon": "Bow",
+   "damage": 62.236874719393,
+   "error": null
+  },
+  {
+   "skill": "Trail of Caltrops",
+   "gear": "caster",
+   "tags": "Buff, Persistent, Trigger, Projectile, AoE, Physical, Duration, Hazard",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Trinity",
+   "gear": "caster",
+   "tags": "Persistent, Lightning, Cold, Fire",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Twister",
+   "gear": "spear",
+   "tags": "Projectile, AoE, Duration, Repeatable, Wind",
+   "weapon": "Spear",
+   "damage": 132.10755254811,
+   "error": null
+  },
+  {
+   "skill": "Unearth",
+   "gear": "minion",
+   "tags": "Minion, AoE, Physical, Duration, Repeatable, Undead, Bone",
+   "weapon": null,
+   "damage": 276.08180873974,
+   "error": null
+  },
+  {
+   "skill": "Vaulting Impact",
+   "gear": "quarterstaff",
+   "tags": "Melee, Slam, AoE, Physical, Duration, Travel, Payoff",
+   "weapon": "Quarterstaff",
+   "damage": 618.14571808095,
+   "error": null
+  },
+  {
+   "skill": "Vine Arrow",
+   "gear": "bow",
+   "tags": "Projectile, AoE, Chaos, Duration, Repeatable, Plant",
+   "weapon": "Bow",
+   "damage": 391.81391065066,
+   "error": null
+  },
+  {
+   "skill": "Viper Strike",
+   "gear": "dagger",
+   "tags": "Trigger, Melee, Strike, AoE, Chaos",
+   "weapon": "Dagger",
+   "damage": 177.03962193626,
+   "error": null
+  },
+  {
+   "skill": "Viper's Bite",
+   "gear": "dagger",
+   "tags": "Melee, Strike, AoE, Chaos",
+   "weapon": "Dagger",
+   "damage": 295.81499744974,
+   "error": null
+  },
+  {
+   "skill": "Volcanic Fissure",
+   "gear": "mace",
+   "tags": "Melee, Slam, AoE, Sustained, Fire, Duration",
+   "weapon": "One Hand Mace, Two Hand Mace",
+   "damage": 320.47510880031,
+   "error": null
+  },
+  {
+   "skill": "Volcano",
+   "gear": "caster",
+   "tags": "Projectile, AoE, Sustained, Fire, Duration, Channelling",
+   "weapon": null,
+   "damage": 338.31,
+   "error": null
+  },
+  {
+   "skill": "Voltaic Grenade",
+   "gear": "crossbow",
+   "tags": "Projectile, AoE, Grenade, Lightning, Duration",
+   "weapon": "Crossbow",
+   "damage": 114.58668585459,
+   "error": null
+  },
+  {
+   "skill": "Voltaic Mark",
+   "gear": "caster",
+   "tags": "Buff, Lightning, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Vulnerability",
+   "gear": "caster",
+   "tags": "AoE, Physical, Duration, Curse, Repeatable",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Walking Calamity",
+   "gear": "talisman",
+   "tags": "Shapeshift, Buff, Bear, Trigger, AoE, Fire, Duration, Conditional",
+   "weapon": "Talisman",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "War Banner",
+   "gear": "caster",
+   "tags": "Buff, Persistent, AoE, Aura, Duration, Conditional",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Wave of Frost",
+   "gear": "quarterstaff",
+   "tags": "Melee, AoE, Cold",
+   "weapon": "Quarterstaff",
+   "damage": 401.634358125,
+   "error": null
+  },
+  {
+   "skill": "Weaver's Trap",
+   "gear": "trap",
+   "tags": "Trap, Hazard, Meta",
+   "weapon": null,
+   "damage": 95.94610614777,
+   "error": null
+  },
+  {
+   "skill": "Whirling Assault",
+   "gear": "quarterstaff",
+   "tags": "Melee, Strike, AoE",
+   "weapon": "Quarterstaff",
+   "damage": 294.72554676594,
+   "error": null
+  },
+  {
+   "skill": "Whirling Blades",
+   "gear": "dagger",
+   "tags": "Projectile, Physical",
+   "weapon": "Dagger",
+   "damage": 35.672296582898,
+   "error": null
+  },
+  {
+   "skill": "Whirling Slash",
+   "gear": "spear",
+   "tags": "Melee, Strike, AoE, Staged, Wind",
+   "weapon": "Spear",
+   "damage": 251.58539339602,
+   "error": null
+  },
+  {
+   "skill": "Whirlwind Lance",
+   "gear": "spear",
+   "tags": "Projectile, AoE, Duration, Repeatable, Wind",
+   "weapon": "Spear",
+   "damage": 369.311908387,
+   "error": null
+  },
+  {
+   "skill": "Whispers of the Damned",
+   "gear": "caster",
+   "tags": "AoE, Chaos, Duration, Nova",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Wind Blast",
+   "gear": "quarterstaff",
+   "tags": "Melee, AoE, Wind",
+   "weapon": "Quarterstaff",
+   "damage": 770.4232995972,
+   "error": null
+  },
+  {
+   "skill": "Wind Dancer",
+   "gear": "mace",
+   "tags": "Attack, Persistent, Trigger, AoE, Staged",
+   "weapon": "Any Martial Weapon",
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Wind Serpent's Fury",
+   "gear": "spear",
+   "tags": "Melee, AoE, Sustained, Conditional, Wind",
+   "weapon": "Spear",
+   "damage": 640.86903612496,
+   "error": null
+  },
+  {
+   "skill": "Wing Blast",
+   "gear": "talisman",
+   "tags": "Shapeshift, Wyvern, Melee, AoE, Wind",
+   "weapon": "Talisman",
+   "damage": 549.72497571647,
+   "error": null
+  },
+  {
+   "skill": "Withering Presence",
+   "gear": "caster",
+   "tags": "Persistent, Aura, Chaos, Duration",
+   "weapon": null,
+   "damage": 0,
+   "error": null
+  },
+  {
+   "skill": "Wolf Pack",
+   "gear": "minion",
+   "tags": "Companion, Persistent, Physical, Pack",
+   "weapon": null,
+   "damage": 327.87555396872,
+   "error": null
+  },
+  {
+   "skill": "Worldcutter",
+   "gear": "sword",
+   "tags": "Sword, Melee, Strike, AoE, Duration, Channelling, Staged",
+   "weapon": "Two Hand Sword",
+   "damage": 666.04033321585,
+   "error": null
+  }
+ ]
+}

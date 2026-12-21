@@ -1,0 +1,12 @@
+{
+  "program": "atlas.py",
+  "secrets": [],
+  "long_runs": {
+    "commands": [
+      "compute"
+    ],
+    "processes": 12,
+    "memory_mb": 12288,
+    "hours": 48
+  }
+}

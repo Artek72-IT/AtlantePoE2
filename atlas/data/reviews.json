@@ -1,0 +1,91 @@
+{
+ "Weaver's Trap": {
+  "status": "fixed",
+  "note": "Weaver's Trap is a meta skill: by itself it deals no damage (base_deal_no_damage); Path of Building computed it as a plain attack (about 20,000 DPS, not real). It throws all socketed traps at once, expending their cooldowns. Computed as a combo of the 5 traps it can hold (Null, Fire, Freezing, Concussive, Electrocution): the damage of each trap with its own throw cooldown and rearm, added up, with the supports of the group in common (user's choice). Not modelled: the Weaver's Trap cast time limiting the throws, and order effects (e.g. Concussive before others).",
+  "combo": [
+   "Null Trap",
+   "Fire Trap",
+   "Freezing Trap",
+   "Concussive Trap",
+   "Electrocution Trap"
+  ],
+  "checked_damage": 714.9
+ },
+ "Null Trap": {
+  "status": "doubtful",
+  "note": "Part A, Infiltrator, 113 points (Damage = DPS corrected for throw cooldown and rearm). With Close Combat II 13,435, without 11,079 (+21% from the support). Close Combat II gives up to 30% more damage by distance (full at 1 m, none at 3.5 m); Path of Building uses the default distance of 2 m (+18%). With the enemy at 4 m (config enemyDistance 40) the build gives 10,288, below the build without the support, because the support no longer helps and Path of Building also applies the accuracy penalty by distance from the player, while the trap hits from where it lands. The bonus holds only standing within about 2 m of the target, which is not how traps are usually played: doubtful. Ranking among the traps is unchanged (every trap uses it)."
+ },
+ "Fire Trap": {
+  "status": "doubtful",
+  "note": "Part A, Infiltrator, 113 points (Damage = DPS corrected for throw cooldown and rearm). With Close Combat II 10,393, without 8,808 (+18% from the support). Close Combat II gives up to 30% more damage by distance (full at 1 m, none at 3.5 m); Path of Building uses the default distance of 2 m (+18%). With the enemy at 4 m (config enemyDistance 40) the build gives 8,104, below the build without the support, because the support no longer helps and Path of Building also applies the accuracy penalty by distance from the player, while the trap hits from where it lands. The bonus holds only standing within about 2 m of the target, which is not how traps are usually played: doubtful. Ranking among the traps is unchanged (every trap uses it)."
+ },
+ "Freezing Trap": {
+  "status": "doubtful",
+  "note": "Part A, Infiltrator, 113 points (Damage = DPS corrected for throw cooldown and rearm). With Close Combat II 7,599, without 6,440 (+18% from the support). Close Combat II gives up to 30% more damage by distance (full at 1 m, none at 3.5 m); Path of Building uses the default distance of 2 m (+18%). With the enemy at 4 m (config enemyDistance 40) the build gives 6,177, below the build without the support, because the support no longer helps and Path of Building also applies the accuracy penalty by distance from the player, while the trap hits from where it lands. The bonus holds only standing within about 2 m of the target, which is not how traps are usually played: doubtful. Ranking among the traps is unchanged (every trap uses it)."
+ },
+ "Electrocution Trap": {
+  "status": "doubtful",
+  "note": "Part A, Infiltrator, 113 points (Damage = DPS corrected for throw cooldown and rearm). With Close Combat II 6,481, without 5,492 (+18% from the support). Close Combat II gives up to 30% more damage by distance (full at 1 m, none at 3.5 m); Path of Building uses the default distance of 2 m (+18%). With the enemy at 4 m (config enemyDistance 40) the build gives 4,975, below the build without the support, because the support no longer helps and Path of Building also applies the accuracy penalty by distance from the player, while the trap hits from where it lands. The bonus holds only standing within about 2 m of the target, which is not how traps are usually played: doubtful. Ranking among the traps is unchanged (every trap uses it)."
+ },
+ "Concussive Trap": {
+  "status": "doubtful",
+  "note": "Part A, Infiltrator, 113 points (Damage = DPS corrected for throw cooldown and rearm). With Close Combat II 6,594, without 5,416 (+22% from the support). Close Combat II gives up to 30% more damage by distance (full at 1 m, none at 3.5 m); Path of Building uses the default distance of 2 m (+18%). With the enemy at 4 m (config enemyDistance 40) the build gives 5,314, below the build without the support, because the support no longer helps and Path of Building also applies the accuracy penalty by distance from the player, while the trap hits from where it lands. The bonus holds only standing within about 2 m of the target, which is not how traps are usually played: doubtful. Ranking among the traps is unchanged (every trap uses it)."
+ },
+ "Cluster Trap": {
+  "status": "doubtful",
+  "note": "Part A, Infiltrator, 113 points (Damage = DPS corrected for throw cooldown and rearm). With Close Combat II 3,514, without 2,880 (+22% from the support). Close Combat II gives up to 30% more damage by distance (full at 1 m, none at 3.5 m); Path of Building uses the default distance of 2 m (+18%). With the enemy at 4 m (config enemyDistance 40) the build gives 2,746, below the build without the support, because the support no longer helps and Path of Building also applies the accuracy penalty by distance from the player, while the trap hits from where it lands. The bonus holds only standing within about 2 m of the target, which is not how traps are usually played: doubtful. Ranking among the traps is unchanged (every trap uses it)."
+ },
+ "Alchemist's Boon": {
+  "status": "excluded",
+  "note": "Part B. skill_info: one active skill, 0 damage. Persistent aura (buff for flasks/charges), deals no damage itself."
+ },
+ "Ancestral Cry": {
+  "status": "fixed",
+  "note": "Part B. Ancestral Cry is a warcry with no damage of its own; while embodying Kaom it triggers Volcanic Steps every 1.2 m travelled (active_skill 2) and Volcanic Eruption on melee strikes (active_skill 3). Counted: Volcanic Steps, at its real rate (engine correction): 3.7 m/s base movement speed (assumption) x the build's movement speed modifier x half of the time moving (mixed combat, user's choice) / 1.2 m, instead of Path of Building's attack speed. Not modelled: warcry duration and the Glory needed to use it.",
+  "active_skill": 2,
+  "checked_damage": 688.6
+ },
+ "Ancestral Warrior Totem": {
+  "status": "doubtful",
+  "note": "Part B. skill_info: one active skill, 0 damage, no other parts. It is a meta skill: spirit warriors use a socketed mace skill once. Path of Building does not compute the socketed skill through the totem; the damage would depend on which mace skill is socketed. Needs a person to decide how to model it (like Weaver's Trap, a combo)."
+ },
+ "Arcane Parry": {
+  "status": "fixed",
+  "note": "Part B. skill_info: Arcane Parry 0, Arcane Wave (active_skill 2) 0 with the mace profile, because the reference two-handed mace has no shield and Arcane Wave is a shield skill. With gear shield_mace and active_skill 2: 1,165 DPS (no tree). Fixed with that gear profile.",
+  "active_skill": 2,
+  "gear": "shield_mace",
+  "checked_damage": 1165.0
+ },
+ "Archmage": {
+  "status": "excluded",
+  "note": "Part B. skill_info: one active skill, 0 damage. Persistent buff (adds lightning damage based on mana to spells), deals no damage itself."
+ },
+ "Arctic Armour": {
+  "status": "excluded",
+  "note": "Part B. skill_info: one active skill, 0 damage. Persistent defensive buff with stages, deals no damage itself."
+ },
+ "Artillery Ballista": {
+  "status": "doubtful",
+  "note": "Part B. skill_info: Artillery Ballista 0 (totem), Ballista Bolt (active_skill 2) 16.9 DPS with crossbow gear (eval, no tree; speed 0.435). The damage exists but is about 100 times below other crossbow skills: probably the totem part is not scaled as it is in game. Not recorded as fixed so that a person can check."
+ },
+ "Attrition": {
+  "status": "excluded",
+  "note": "Part B. skill_info: one active skill, 0 damage. Persistent buff, deals no damage itself."
+ },
+ "Barkskin": {
+  "status": "excluded",
+  "note": "Part B. skill_info: one active skill, 0 damage. Persistent defensive buff, deals no damage itself."
+ },
+ "Barrage": {
+  "status": "excluded",
+  "note": "Part B. skill_info: one active skill, 0 damage, tag Buff. It empowers the next projectile attack to repeat; it deals no damage itself (the damage belongs to the empowered attack)."
+ },
+ "Barrier Invocation": {
+  "status": "doubtful",
+  "note": "Part B. skill_info: one active skill, 0 damage. Meta skill (Invocation) that triggers socketed spells: no damage itself; the damage would be that of the spells socketed in it, which Path of Building does not compute through it. Needs a person to decide how to model it."
+ },
+ "Berserk": {
+  "status": "excluded",
+  "note": "Part B. skill_info: one active skill, 0 damage. Persistent buff (rage), deals no damage itself."
+ }
+}
