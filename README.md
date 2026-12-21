@@ -2,7 +2,9 @@
 
 *English summary below.*
 
-Per ogni abilità che fa danno e per ogni ascendenza di Path of Exile 2, l'Atlante calcola la build migliore: albero passivo, ascendenza e supporti. Lo fa in locale con [Path of Building PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), avviato senza interfaccia, e usa per tutti lo stesso equipaggiamento di riferimento. Così le ascendenze si confrontano a parità di condizioni dentro la stessa abilità.
+**Serve a trovare la build con il DPS più alto.** Scegli un'abilità di Path of Exile 2 e l'Atlante ti dice quale ascendenza la usa meglio, con l'albero passivo, i nodi dell'ascendenza e le gemme di supporto che massimizzano il danno. Oppure parti da un'ascendenza e trovi le abilità che rendono di più con lei.
+
+Per ogni abilità che fa danno e per ogni ascendenza, l'Atlante ottimizza la build in locale con [Path of Building PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), avviato senza interfaccia, con lo stesso equipaggiamento di riferimento per tutti. Così le ascendenze si confrontano a parità di condizioni. Ogni build si importa in Path of Building con un codice, e il suo albero si apre su poeplanner.com ([docs/Build](docs/Build/BUILD.md)).
 
 Il progetto è nato come caso d'uso di [AgentSwarmManager](https://github.com/Artek72-IT/AgentSwarmManager). Il calcolo lo fa il motore locale; gli agenti del Manager fanno da revisori, controllando i risultati strani e scrivendo le schede. Il motore e il tool funzionano però anche da soli.
 
@@ -67,7 +69,7 @@ Calcolate finora a 113 punti: le trappole di Infiltrator e Assassin, Ancestral C
 
 ## English summary
 
-The **Path of Exile 2 Combo Atlas** ranks the ascendancies for every damaging skill. It optimises each combination (passive tree, ascendancy, supports) with a headless [Path of Building PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) and the same reference gear for everyone. The engine fixes or models what Path of Building gets wrong, and each fix is documented in `docs/Metodo_Atlante.md` (in Italian):
+The **Path of Exile 2 Combo Atlas** finds the highest-DPS build: pick a skill and it tells you which ascendancy uses it best, with the passive tree, ascendancy nodes and support gems that maximise damage (or pick an ascendancy and find its best skills). Every build comes with a Path of Building import code and a poeplanner.com link. It optimises each combination (passive tree, ascendancy, supports) with a headless [Path of Building PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) and the same reference gear for everyone. The engine fixes or models what Path of Building gets wrong, and each fix is documented in `docs/Metodo_Atlante.md` (in Italian):
 - 64-bit flag operations that made trap weapons count as every weapon type;
 - trap cooldown and rearm;
 - Weaver's Trap as a combo of the traps it throws;
