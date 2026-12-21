@@ -3,7 +3,7 @@ Reads the Path of Exile 2 Atlas (every damaging skill with every ascendancy, eac
 
 ## Input
 
-Pass one JSON object as `input`. Every command takes an optional `points`: the passive points of the Atlas to read, 24 to 123 (level = points - 23). Without it, the reference Atlas: 113 points, level 90. Other points have their own Atlas, computed from the page; `overview` says which exist. Files saved for other points end in `_p<points>`. Commands:
+Pass one JSON object as `input`. Every command also takes an optional `optimized_for` (`Physical`, `Fire`, `Cold`, `Lightning`, `Chaos` or `Elemental`): it works on the Atlas optimised for that damage type, where the optimiser maximised the DPS of that type only (choosing conversions and supports of that type) and `Damage` in the rankings is that type's DPS (`TypeDamage`; the total stays in `stats.Damage`). Without it, the Atlas optimised for the total DPS. Every command takes an optional `points`: the passive points of the Atlas to read, 24 to 123 (level = points - 23). Without it, the reference Atlas: 113 points, level 90. Other points have their own Atlas, computed from the page; `overview` says which exist. Files saved for other points end in `_p<points>`. Commands:
 
 | `input` | What it does |
 |---|---|

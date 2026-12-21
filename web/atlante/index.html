@@ -35,6 +35,7 @@
     <label class="field">Abilità <select id="cSkill"><option value="">Tutte</option></select></label>
     <label class="field">Motori <select id="cJobs"></select></label>
     <label class="field" title="Punti dell'albero passivo: livello + 23. 113 è il livello 90 dell'Atlante di riferimento; con altri punti si crea un Atlante a parte.">Punti <input type="number" id="cPoints" min="24" max="123" step="1" value="113"></label>
+    <label class="field" title="DPS totale: l'Atlante di sempre. Un tipo di danno: l'ottimizzatore massimizza solo il danno di quel tipo, scegliendo conversioni e supporti di quel tipo; i risultati vanno in un Atlante a parte.">Ottimizza per <select id="cType"><option value="">DPS totale</option><option value="Elemental">Elementale</option><option value="Physical">Fisico</option><option value="Fire">Fuoco</option><option value="Cold">Freddo</option><option value="Lightning">Fulmine</option><option value="Chaos">Caos</option></select></label>
     <label class="field check"><input type="checkbox" id="cRedo"> Ricalcola le abilità sistemate</label>
     <label class="field check" title="Rifà le combinazioni scelte anche se sono già nell'Atlante, per esempio dopo una correzione del motore"><input type="checkbox" id="cForce"> Ricalcola anche quelle già calcolate</label>
     <button type="button" class="primary" id="cStart">Calcola…</button>
@@ -49,7 +50,8 @@
   <details id="outputBox" hidden><summary>Uscita del calcolo</summary><pre class="output" id="runOutput"></pre></details>
 </section>
 
-<label class="field points-view" id="pointsView" hidden>Albero a <select id="vPoints"></select></label>
+<label class="field points-view" id="pointsView" hidden>Atlante <select id="vPoints"></select></label>
+<p class="note type-note" id="typeNote" hidden></p>
 <nav class="tabs" role="tablist">
   <button role="tab" data-view="map" aria-selected="true">Mappa</button>
   <button role="tab" data-view="skill">Per abilità</button>

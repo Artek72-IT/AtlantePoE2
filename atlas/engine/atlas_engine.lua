@@ -338,8 +338,21 @@ end
 
 -- Optimisation -------------------------------------------------------------------------------------------------------
 -- Score: DPS^a * EHP^b, times a penalty for every attribute requirement that is not met.
+-- The share (0..1) of a damage type, or of Elemental (Fire + Cold + Lightning), in an output.
+local TYPE_GROUPS = { Elemental = { "Fire", "Cold", "Lightning" } }
+local function typeShare(out, kind)
+	local shares = out.AtlasDamageShares or damageShares(out)
+	local total = 0
+	for _, k in ipairs(TYPE_GROUPS[kind] or { kind }) do total = total + (shares[k] or 0) end
+	return total
+end
+
+-- Objective: DPS^dps * EHP^ehp. With damage_type (Physical, Fire, Cold, Lightning, Chaos or Elemental) the DPS is only
+-- that type's (total DPS times its share), so the optimiser chooses conversions and supports of that type even when a
+-- build of another type would deal more in total.
 local function score(out, objective)
 	local dps = damage(out)
+	if objective.damage_type then dps = dps * typeShare(out, objective.damage_type) end
 	local ehp = out.TotalEHP or ((out.Life or 0) + (out.EnergyShield or 0))
 	local value = math.max(dps, 0) ^ (objective.dps or 1) * math.max(ehp, 1) ^ (objective.ehp or 0.5)
 	for _, a in ipairs({ "Str", "Dex", "Int" }) do
@@ -646,9 +659,19 @@ function handlers.skills()
 	return { skills = list, supports = #supportGems }
 end
 
+-- With a damage type (objective.damage_type, or damage_type in an eval): stats.TypeDamage = the DPS of that type.
+local function addTypeDamage(result, kind)
+	if not kind or not result.stats then return result end
+	local share = 0
+	for _, k in ipairs(TYPE_GROUPS[kind] or { kind }) do share = share + (result.stats["Share" .. k] or 0) end
+	result.stats.TypeDamage = (result.stats.Damage or 0) * share / 100
+	result.damageType = kind
+	return result
+end
+
 function handlers.eval(req)
 	setup(req)
-	return summary()
+	return addTypeDamage(summary(), req.damage_type)
 end
 
 function handlers.optimize(req)
@@ -668,7 +691,7 @@ function handlers.optimize(req)
 	result.compatibleSupports = compatible
 	result.treeSteps = steps
 	result.seconds = os.clock() - t
-	return result
+	return addTypeDamage(result, objective.damage_type)
 end
 
 -- What the skill gem can calculate: its active skills and their parts, with the damage of each choice.

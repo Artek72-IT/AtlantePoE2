@@ -370,6 +370,20 @@
           "type": "boolean",
           "default": false,
           "label": "Ricalcola anche le combinazioni già calcolate"
+        },
+        "optimized_for": {
+          "type": "choice",
+          "values": [
+            "",
+            "Physical",
+            "Fire",
+            "Cold",
+            "Lightning",
+            "Chaos",
+            "Elemental"
+          ],
+          "default": "",
+          "label": "Ottimizza per tipo di danno (vuoto = DPS totale)"
         }
       }
     }

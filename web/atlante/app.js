@@ -16,7 +16,11 @@ const TAGS = {Trap: 'Trappole', Wyvern: 'Viverna', Bear: 'Orso', Werewolf: 'Lupo
   Orb: 'Sfere', Remnant: 'Residui', Detonator: 'Detonatori', Duration: 'Durata', AoE: 'Area', Sword: 'Spada'};
 const tagName = t => TAGS[t] || t;
 const STATUS = {ok: 'Corretto', fixed: 'Sistemata', excluded: 'Esclusa', doubtful: 'Dubbia'};
-const D = {meta: null, rows: [], sets: {}, points: 113, cards: [], overview: null, view: 'map', skill: '', asc: '', card: '', signature: '',
+// sets: one Atlas per "points|type" (type "" = optimised for the total DPS, else for one damage type)
+const TYPE_NAMES = {'': 'DPS totale', Elemental: 'danno elementale', Physical: 'danno fisico', Fire: 'danno da fuoco',
+  Cold: 'danno da freddo', Lightning: 'danno da fulmine', Chaos: 'danno da caos'};
+const setKey = (points, type) => `${points}|${type || ''}`;
+const D = {meta: null, rows: [], sets: {}, points: 113, set: setKey(113, ''), cards: [], overview: null, view: 'map', skill: '', asc: '', card: '', signature: '',
   runs: [], progress: null};
 const RUN_STATE = {running: 'In corso', finished: 'Concluso', failed: 'Fallito', stopped: 'Fermato', timeout: 'Tempo scaduto',
   interrupted: 'Interrotto (Manager chiuso)'};
@@ -45,19 +49,26 @@ addEventListener('message', event => {
   if (signature === D.signature) return;
   D.signature = signature;
   D.meta = json(files.find(f => f.path.endsWith('/web/meta.json')));
-  // one Atlas for every number of passive points: atlas_<class>.json (113, level 90) and punti<points>_<class>.json
+  // one Atlas for every number of passive points and damage type optimised for: atlas_<class>.json (113, total DPS),
+  // punti<points>_<class>.json and punti<points>-<type>_<class>.json
   D.sets = {};
-  for (const f of files.filter(f => /\/web\/(atlas|punti\d+)_[^/]*\.json$/.test(f.path))) {
+  for (const f of files.filter(f => /\/web\/(atlas|punti\d+(-[a-z]+)?)_[^/]*\.json$/.test(f.path))) {
     const c = json(f);
     if (!c) continue;
-    const points = c.points || Number((f.path.match(/punti(\d+)_/) || [])[1]) || 113;
-    (D.sets[points] ||= []).push(...c.rows.map(r => ({...r, c: c.class})));
+    const points = c.points || Number((f.path.match(/punti(\d+)/) || [])[1]) || 113;
+    (D.sets[setKey(points, c.optimized_for)] ||= []).push(...c.rows.map(r => ({...r, c: c.class})));
   }
-  const sets = Object.keys(D.sets).map(Number).sort((a, b) => b - a);
-  if (!D.sets[D.points]) D.points = D.sets[113] ? 113 : sets[0] || 113;
-  D.rows = D.sets[D.points] || [];
-  $('pointsView').hidden = sets.length < 2;
-  $('vPoints').replaceChildren(...sets.map(p => new Option(`${p} punti (livello ${p - 23})`, p, false, p === D.points)));
+  const keys = Object.keys(D.sets).sort((a, b) => {
+    const [pa, ta] = a.split('|'), [pb, tb] = b.split('|');
+    return (Number(pb) === 113) - (Number(pa) === 113) || Number(pb) - Number(pa) || (ta > tb) - (ta < tb);
+  });
+  if (!D.sets[D.set]) D.set = D.sets[setKey(113, '')] ? setKey(113, '') : keys[0] || setKey(113, '');
+  selectSet(D.set);
+  $('pointsView').hidden = keys.length < 2;
+  $('vPoints').replaceChildren(...keys.map(k => {
+    const [p, type] = k.split('|');
+    return new Option(`${p} punti (livello ${p - 23}), ${type ? 'ottimizzato per il ' + TYPE_NAMES[type] : 'DPS totale'}`, k, false, k === D.set);
+  }));
   D.cards = files.filter(f => /(^|\/)scheda_[^/]*\.md$/.test(f.path)).sort((a, b) => a.path.localeCompare(b.path));
   D.overview = files.find(f => f.path.endsWith('atlas_panoramica.md'));
   const truncated = files.filter(f => f.text == null).length;
@@ -91,9 +102,17 @@ function showView(view) {
 // The page only asks: the dashboard shows what the Manager would run and starts it after the user confirms.
 for (let n = 1; n <= 6; n++) $('cJobs').append(new Option(String(n), String(n), n === 4, n === 4));
 $('cClass').addEventListener('change', () => { fillAscendancies(); estimate(); });
-for (const id of ['cAsc', 'cJobs', 'cSkill', 'cRedo', 'cForce', 'cPoints']) $(id).addEventListener('change', estimate);
+for (const id of ['cAsc', 'cJobs', 'cSkill', 'cRedo', 'cForce', 'cPoints', 'cType']) $(id).addEventListener('change', estimate);
 $('cPoints').addEventListener('input', estimate);
-$('vPoints').addEventListener('change', () => { D.points = Number($('vPoints').value); D.rows = D.sets[D.points] || []; render(); });
+$('vPoints').addEventListener('change', () => { selectSet($('vPoints').value); render(); });
+function selectSet(key) {
+  D.set = key;
+  const [points, type] = key.split('|');
+  D.points = Number(points); D.type = type; D.rows = D.sets[key] || [];
+  $('typeNote').hidden = !type;
+  $('typeNote').textContent = type ? `Atlante ottimizzato per il ${TYPE_NAMES[type]}: il DPS mostrato è solo quello di questo tipo; ` +
+    'l\'ottimizzatore ha scelto conversioni e supporti per massimizzarlo, anche se una build di altro tipo farebbe più danno in totale.' : '';
+}
 // the passive points of the computation: an integer from 24 (level 1) to 123 (level 100)
 function chosenPoints() {
   const value = Math.round(Number($('cPoints').value));
@@ -123,7 +142,7 @@ function estimate() {
     $('cStart').disabled = true;
     return;
   }
-  const done = new Set((D.sets[points] || []).map(r => r.a + '|' + r.s));
+  const done = new Set((D.sets[setKey(points, $('cType').value)] || []).map(r => r.a + '|' + r.s));
   const todo = ascs.flatMap(a => skills.map(s => a + '|' + s.s)).filter(k => $('cForce').checked || $('cRedo').checked || !done.has(k)).length;
   const total = ascs.length * skills.length;
   // about 90 s per combination for one engine; this PC has 4 fast cores, so more than 4 engines barely helps
@@ -131,6 +150,7 @@ function estimate() {
   const time = minutes >= 90 ? `circa ${Math.round(minutes / 60)} ore` : `circa ${Math.max(1, Math.round(minutes))} minuti`;
   $('computeEstimate').textContent = !total ? 'Nessuna combinazione con queste scelte.' :
     `${int.format(total)} combinazioni (${int.format(skills.length)} abilità × ${ascs.length} ascendenze) a ${points} punti (livello ${points - 23}), ` +
+    ($('cType').value ? `ottimizzate per il ${TYPE_NAMES[$('cType').value]}, ` : '') +
     (todo ? `${int.format(todo)} da calcolare, ${time}.` : 'già tutte calcolate.');
   $('cStart').disabled = !todo || D.runs[0]?.state === 'running';
 }
@@ -138,7 +158,8 @@ function estimate() {
 $('cStart').addEventListener('click', () => {
   parent.postMessage({type: 'asm-addon-action', action: 'compute', options: {
     class: $('cClass').value, ascendancy: $('cAsc').value, gear: $('cGear').value, tag: $('cTag').value,
-    skill: $('cSkill').value, jobs: Number($('cJobs').value), redo: $('cRedo').checked, force: $('cForce').checked, points: chosenPoints()}}, '*');
+    skill: $('cSkill').value, jobs: Number($('cJobs').value), redo: $('cRedo').checked, force: $('cForce').checked, points: chosenPoints(),
+    optimized_for: $('cType').value}}, '*');
 });
 $('cStop').addEventListener('click', () => parent.postMessage({type: 'asm-addon-stop'}, '*'));
 function fillAscendancies() {
@@ -170,7 +191,8 @@ function renderCompute() {
     const share = p.total ? p.done / p.total : (p.state === 'finished' ? 1 : 0);
     $('progressFill').style.width = (100 * share) + '%';
     const filters = [p.filters?.class, p.filters?.ascendancy, p.filters?.gear && gearName(p.filters.gear),
-      p.filters?.tag && tagName(p.filters.tag), p.filters?.skills, p.filters?.points && p.filters.points !== 113 && `${p.filters.points} punti`]
+      p.filters?.tag && tagName(p.filters.tag), p.filters?.skills, p.filters?.points && p.filters.points !== 113 && `${p.filters.points} punti`,
+      p.filters?.damage_type && `per il ${TYPE_NAMES[p.filters.damage_type]}`]
       .filter(Boolean).join(' / ') || 'tutte le classi';
     const left = running && p.minutes_left != null ? `, circa ${p.minutes_left >= 90 ? Math.round(p.minutes_left / 60) + ' ore' : Math.round(p.minutes_left) + ' minuti'} rimasti` : '';
     $('progressText').textContent = `${int.format(p.done)} di ${int.format(p.total)} combinazioni (${filters})${left}` +

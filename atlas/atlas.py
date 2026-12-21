@@ -11,6 +11,7 @@ import csv
 import json
 import os
 import pathlib
+import re
 import statistics
 import subprocess
 import sys
@@ -33,29 +34,42 @@ class Refused(Exception):
 # Every command works on the points of its request ("points"), the reference ones by default.
 QUEST_POINTS, REFERENCE_POINTS = 23, 113
 POINTS = REFERENCE_POINTS
+# An Atlas can also be optimised for one damage type ("optimized_for": the optimiser maximised the DPS of that type, not
+# the total): atlas[_p<points>]_<type>.jsonl and builds[_p<points>]_<type>/, e.g. atlas_cold.jsonl. "" = total DPS.
+OPTIMIZED_TYPES = ["Physical", "Fire", "Cold", "Lightning", "Chaos", "Elemental"]
+OPTIMIZED_FOR = ""
+ATLAS_FILE = re.compile(r"atlas(?:_p(\d+))?(?:_(physical|fire|cold|lightning|chaos|elemental))?")
 
 
-def suffix(points=None):
+def suffix(points=None, kind=None):
     points = points or POINTS
-    return "" if points == REFERENCE_POINTS else f"_p{points}"
+    kind = OPTIMIZED_FOR if kind is None else kind
+    return ("" if points == REFERENCE_POINTS else f"_p{points}") + (f"_{kind.lower()}" if kind else "")
 
 
-def builds_dir(points=None):
-    return DATA / f"builds{suffix(points)}"
+def builds_dir(points=None, kind=None):
+    return DATA / f"builds{suffix(points, kind)}"
+
+
+def atlas_sets():
+    """Every computed Atlas as (points, damage type optimised for, "" = total), the reference first."""
+    sets = []
+    for path in DATA.glob("atlas*.jsonl"):
+        match = ATLAS_FILE.fullmatch(path.stem)
+        if match:
+            kind = next((k for k in OPTIMIZED_TYPES if k.lower() == match.group(2)), "")
+            sets.append((int(match.group(1) or REFERENCE_POINTS), kind))
+    return sorted(sets, key=lambda s: (s[0] != REFERENCE_POINTS, s[1] != "", s[0], s[1]))
 
 
 def point_sets():
-    """The numbers of passive points that have an Atlas, the reference first."""
-    sets = [REFERENCE_POINTS] if (DATA / "atlas.jsonl").exists() else []
-    for path in sorted(DATA.glob("atlas_p*.jsonl")):
-        if path.stem[7:].isdigit():
-            sets.append(int(path.stem[7:]))
-    return sets
+    """The numbers of passive points that have an Atlas optimised for the total DPS, the reference first."""
+    return [points for points, kind in atlas_sets() if not kind]
 
 
-def load_atlas(points=None):
+def load_atlas(points=None, kind=None):
     rows = []
-    path = DATA / f"atlas{suffix(points)}.jsonl"
+    path = DATA / f"atlas{suffix(points, kind)}.jsonl"
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
@@ -78,7 +92,11 @@ def load_reviews():
 
 
 def damage(row):
-    return ((row.get("stats") or {}).get("Damage") or 0) if row.get("ok") else 0
+    """The DPS the Atlas ranks by: the total, or in an Atlas optimised for a damage type the DPS of that type."""
+    if not row.get("ok"):
+        return 0
+    stats = row.get("stats") or {}
+    return (stats.get("TypeDamage") if row.get("damage_type") else stats.get("Damage")) or 0
 
 
 def pob_code(xml):
@@ -194,6 +212,9 @@ def build_request(op, req):
         request["nodes"], request["supports"] = row.get("nodes") or [], row.get("supports") or []
         if row.get("attributes") and "nodes" not in req:   # its attribute choices; other nodes are balanced again
             request["attributes"] = row["attributes"]
+    if OPTIMIZED_FOR:   # the Atlas optimised for a damage type: eval reports that type's DPS, optimize aims at it
+        request["damage_type"] = OPTIMIZED_FOR
+        request["objective"] = {"dps": 1, "ehp": 0.5, "damage_type": OPTIMIZED_FOR}
     for key in ("supports", "nodes", "objective"):
         if key in req:
             request[key] = req[key]
@@ -462,7 +483,7 @@ def best_command(req):
     label = " ".join(x for x in [f"tag {req['tag']}" if req.get("tag") else "",
                                   f"{kind} >= {min_share:g}%" if kind else "",
                                   req.get("ascendancy") or "", req.get("skill") or ""] if x) or "all"
-    lines = [f"# Best builds: {label} ({POINTS} points)", "",
+    lines = [f"# Best builds: {label} ({POINTS} points" + (f", optimised for {OPTIMIZED_FOR} damage" if OPTIMIZED_FOR else "") + ")", "",
              "| # | Ascendancy | Skill | DPS | " + " | ".join(DAMAGE_TYPES) + " | Supports |",
              "|---:|---|---|---:|" + "---:|" * len(DAMAGE_TYPES) + "---|"]
     for i, r in enumerate(rows, 1):
@@ -470,7 +491,7 @@ def best_command(req):
         lines.append(f"| {i} | {r['ascendancy']} | {r['skill']} | {damage(r):,.0f} | {shares} | {', '.join(r.get('supports') or [])} |")
     if unknown:
         lines += ["", f"{unknown} builds have no damage breakdown yet (computed before it existed) and are left out."]
-    name = "atlas_migliori_" + "_".join(x.replace(" ", "") for x in label.split()).replace("%", "").replace(">=", "min")
+    name = "atlas_migliori_" + "_".join(x.replace(" ", "") for x in label.split()).replace("%", "").replace(">=", "min") + suffix()
     write(name + ".md", "\n".join(lines) + "\n")
     print("\n".join(lines))
     print(f"\nSaved {name}.md ({len(rows)} rows).")
@@ -485,20 +506,22 @@ def export_command(req):
     for old in list(web.glob("atlas_*.json")) + list(web.glob("punti*_*.json")):
         old.unlink()
     sets = []
-    for points in point_sets() or [REFERENCE_POINTS]:
-        count = export_points(points, web)
-        sets.append({"points": points, "level": points - QUEST_POINTS, "combinations": count})
+    for points, kind in atlas_sets() or [(REFERENCE_POINTS, "")]:
+        count = export_points(points, web, kind)
+        sets.append({"points": points, "level": points - QUEST_POINTS, "combinations": count, "optimized_for": kind})
     meta = {"classes": catalogue["classes"],
             "skills": [{"s": s["skill"], "g": s["gear"], "t": s.get("tags") or "", "d": s["damage"]} for s in catalogue["skills"]],
             "reviews": reviews, "combinations": sets[0]["combinations"], "points": sets}
     (web / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("Updated the web page data: " + ", ".join(f"{s['combinations']} combinations with {s['points']} points"
+                                                      + (f" optimised for {s['optimized_for']}" if s["optimized_for"] else "")
                                                       for s in sets) + f"; {len(reviews)} reviews.")
 
 
-def export_points(points, web):
-    """The page data of one number of passive points: atlas_<class>.json (reference) or punti<points>_<class>.json."""
-    rows = load_atlas(points)
+def export_points(points, web, kind=""):
+    """The page data of one Atlas: atlas_<class>.json (reference), punti<points>_<class>.json (other points) or
+    punti<points>-<type>_<class>.json (optimised for a damage type)."""
+    rows = load_atlas(points, kind)
     # poeplanner links only where the page shows builds: the 3 best ascendancies of each skill and the 10 skills in
     # which each ascendancy does best (share of the best). A link for every combination would take the page data past
     # the add-on limit (6 MiB); the build command writes the link of any combination.
@@ -522,19 +545,21 @@ def export_points(points, web):
     classes = {}
     for r in rows:
         s = r.get("stats") or {}
-        xml_path = builds_dir(points) / f"{build_name(r['ascendancy'], r['skill'])}.xml"
+        xml_path = builds_dir(points, kind) / f"{build_name(r['ascendancy'], r['skill'])}.xml"
         link = poeplanner_url(xml_path.read_text(encoding="utf-8"), r["ascendancy"],
                               f"{r['ascendancy']} + {r['skill']}: {round(damage(r)):,} DPS (Atlante PoE2, Path of Building)") \
             if (r["ascendancy"], r["skill"]) in linked and xml_path.exists() else ""
         classes.setdefault(r["class"], []).append({
-            "a": r["ascendancy"], "s": r["skill"], "g": r["gear"], "d": round(damage(r)), "e": round(s.get("TotalEHP", 0)),
+            # d: the DPS ranked by (in an Atlas optimised for a damage type, that type's DPS); dd: the total DPS
+            "a": r["ascendancy"], "s": r["skill"], "g": r["gear"], "d": round(damage(r)), "dd": round(s.get("Damage", 0) or 0),
+            "e": round(s.get("TotalEHP", 0)),
             "l": round(s.get("Life", 0)), "es": round(s.get("EnergyShield", 0)), "sp": r.get("supports") or [],
             "n": r.get("notables") or [], "w": len(r.get("warnings") or []), "ok": bool(r.get("ok")), "pp": link,
             # damage shares in percent: Physical, Fire, Cold, Lightning, Chaos (absent for rows computed before)
             "dt": [round(s[f"Share{k}"]) for k in DAMAGE_TYPES] if all(f"Share{k}" in s for k in DAMAGE_TYPES) else None})
-    prefix = "atlas_" if points == REFERENCE_POINTS else f"punti{points}_"
+    prefix = "atlas_" if points == REFERENCE_POINTS and not kind else f"punti{points}" + (f"-{kind.lower()}" if kind else "") + "_"
     for name, items in classes.items():
-        (web / f"{prefix}{name}.json").write_text(json.dumps({"class": name, "points": points, "rows": items},
+        (web / f"{prefix}{name}.json").write_text(json.dumps({"class": name, "points": points, "optimized_for": kind, "rows": items},
                                                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(rows)
 
@@ -564,6 +589,8 @@ def compute_command(req):
     if req.get("force"):   # the chosen combinations again, even if computed (e.g. after a change of the engine)
         argv.append("--force")
     argv += ["--points", str(POINTS)]
+    if OPTIMIZED_FOR:
+        argv += ["--damage-type", OPTIMIZED_FOR]
     try:
         atlas_run.optimize(atlas_run.arguments(argv))
     except SystemExit as stop:   # the runner refuses an unknown class or ascendancy with a message
@@ -590,6 +617,11 @@ def main():
             if not isinstance(points, int) or not 1 + QUEST_POINTS <= points <= 100 + QUEST_POINTS:
                 raise Refused(f"points: passive points from {1 + QUEST_POINTS} to {100 + QUEST_POINTS} (level 1 to 100)")
             POINTS = points
+        global OPTIMIZED_FOR
+        if req.get("optimized_for") not in (None, ""):
+            if req["optimized_for"] not in OPTIMIZED_TYPES:
+                raise Refused("optimized_for: one of " + ", ".join(OPTIMIZED_TYPES) + ", or empty for the total DPS")
+            OPTIMIZED_FOR = req["optimized_for"]
         COMMANDS[req["command"]](req)
     except Refused as error:
         print("Refused: " + str(error))

@@ -127,7 +127,8 @@ def optimize(args):
               if (not classes or c["name"].lower() in classes) and (not ascs or a.lower() in ascs)]
     if not combos:
         sys.exit("no combination: the ascendancy does not belong to the class chosen")
-    suffix = points_suffix(args.level + QUEST_POINTS)   # an Atlas of its own for every number of passive points
+    # an Atlas of its own for every number of passive points and every damage type optimised for
+    suffix = points_suffix(args.level + QUEST_POINTS) + type_suffix(args.damage_type)
     results = out / f"atlas{suffix}.jsonl"
     builds = out / f"builds{suffix}"
     done = set()
@@ -149,7 +150,7 @@ def optimize(args):
                            env=dict(os.environ, ASM_PRIVATE_DIR=str(out)), cwd=out, check=False,
                            stdout=subprocess.DEVNULL)
     filters = {"class": args.class_, "ascendancy": args.asc, "tag": args.tag, "gear": args.gear, "skills": args.skills, "jobs": args.jobs,
-               "points": args.level + QUEST_POINTS}
+               "points": args.level + QUEST_POINTS, "damage_type": args.damage_type}
 
     def progress(state, done_now, last=""):
         """progress.json, read by the web page: state, combinations done and to do, estimated minutes left."""
@@ -190,6 +191,8 @@ def optimize(args):
                 request = {"op": "optimize", "class": class_name, "ascendancy": ascendancy, "level": args.level,
                            "skill": skill["skill"], "gear": skill["gear"],
                            "objective": {"dps": 1, "ehp": args.ehp_weight}}
+                if args.damage_type:   # the optimiser maximises the DPS of this damage type
+                    request["objective"]["damage_type"] = args.damage_type
                 for key in ("active_skill", "skill_part", "stages", "extra_skills", "combo", "config", "gear"):
                     if skill["review"].get(key) not in (None, [], {}):
                         request[key] = skill["review"][key]
@@ -208,6 +211,7 @@ def optimize(args):
                         break
                 row = {"class": class_name, "ascendancy": ascendancy, "skill": skill["skill"], "gear": request["gear"],
                        "level": args.level, "ok": answer.get("ok"), "error": answer.get("error"),
+                       "damage_type": args.damage_type or None,
                        "stats": answer.get("stats"), "supports": answer.get("supports"),
                        "notables": answer.get("notables"), "nodes": answer.get("nodes"),
                        "attributes": answer.get("attributes"), "combo": answer.get("combo"),
@@ -264,6 +268,8 @@ def arguments(argv=None):
     parser.add_argument("--tool", default="", help="folder of the atlas tool, to update the web page data at the end")
     parser.add_argument("--redo", action="store_true", help="recompute the skills marked fixed by a review")
     parser.add_argument("--force", action="store_true", help="recompute the chosen combinations even if already computed")
+    parser.add_argument("--damage-type", default="", choices=["", *DAMAGE_TYPES],
+                        help="optimise the DPS of this damage type instead of the total (an Atlas of its own)")
     args = parser.parse_args(argv)
     if args.points:
         args.level = args.points - QUEST_POINTS
@@ -280,6 +286,15 @@ REFERENCE_POINTS = 90 + QUEST_POINTS
 
 def points_suffix(points):
     return "" if not points or points == REFERENCE_POINTS else f"_p{points}"
+
+
+# Damage types the optimiser can aim at: an Atlas optimised for one of them is atlas[_p<points>]_<type>.jsonl, with its
+# builds in builds[_p<points>]_<type>/ (for example atlas_cold.jsonl).
+DAMAGE_TYPES = ["Physical", "Fire", "Cold", "Lightning", "Chaos", "Elemental"]
+
+
+def type_suffix(kind):
+    return f"_{kind.lower()}" if kind else ""
 
 
 if __name__ == "__main__":
