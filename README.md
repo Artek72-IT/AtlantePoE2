@@ -51,6 +51,7 @@ Con una versione diversa di Path of Building i risultati possono cambiare, e alc
 ## Uso
 
 - **Leggere l'Atlante:** `atlas.py` riceve un JSON su stdin. I comandi principali sono `overview`, `skill`, `ascendancy`, `build`, `eval` (una build senza ottimizzare), `optimize`, `skill_info`, `search_tree` ed `export`, con opzione `points` da 24 a 123. L'elenco completo è in [atlas/GUIDA.md](atlas/GUIDA.md).
+- **Cercare per tipo di danno:** `{"command": "best", "damage_type": "Cold", "min_share": 70}` dà le build migliori che fanno almeno il 70% di danno da freddo; `"tag": "Elemental"` filtra per i tag della gemma. Nella pagina c'è la scheda «Migliori per tipo», e i link all'albero si aprono con un clic (Manager con il supporto ai link esterni degli add-on).
 - **Calcolare:** `atlas_run.py optimize --pob atlas/pob --out atlas/data --tool atlas [--asc Titan] [--skills "Fire Trap"] [--points 65] [--jobs 4] [--force]`. Ogni combinazione richiede da uno a qualche minuto.
 - **Con AgentSwarmManager:** `py -I scripts/sync.py to-project <cartella del progetto>` installa il tool, la pagina e i documenti; `from-project` riporta qui i dati calcolati. Il tool privato gira nell'AppContainer del Manager; il calcolo lungo parte dalla pagina, con conferma.
 

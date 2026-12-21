@@ -9,6 +9,9 @@
     "TaskFiles/scheda_*.md",
     "TaskFiles/atlas_panoramica.md"
   ],
+  "links": [
+    "https://poeplanner.com/poe2/"
+  ],
   "actions": {
     "compute": {
       "title": "Calcolo dell'Atlante",

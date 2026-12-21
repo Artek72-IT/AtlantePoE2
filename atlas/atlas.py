@@ -408,6 +408,74 @@ def review_command(req):
           "Fixed skills are recomputed at the next Atlas run.")
 
 
+# Damage types: the share of each in a build (stats Share<Type>, percent) and the skill tags of the gems.
+DAMAGE_TYPES = ["Physical", "Fire", "Cold", "Lightning", "Chaos"]
+TYPE_GROUPS = {"Elemental": ["Fire", "Cold", "Lightning"]}
+
+
+def type_share(row, kind):
+    """The share (percent) of a damage type, or of a group such as Elemental, in a computed build; None if unknown."""
+    stats = row.get("stats") or {}
+    kinds = TYPE_GROUPS.get(kind, [kind])
+    if not any(f"Share{k}" in stats for k in kinds):
+        return None
+    return sum(stats.get(f"Share{k}", 0) or 0 for k in kinds)
+
+
+def skill_tags(catalogue):
+    return {s["skill"]: {t.strip().lower() for t in (s.get("tags") or "").split(",") if t.strip()} for s in catalogue["skills"]}
+
+
+def best_command(req):
+    """The best builds with filters: tag (skill gem tag, e.g. Cold; Elemental = Fire, Cold or Lightning), damage_type
+    with min_share (the build deals at least that share of the type), ascendancy, skill; ranked by DPS."""
+    valid = DAMAGE_TYPES + list(TYPE_GROUPS)
+    kind = req.get("damage_type")
+    if kind is not None and kind not in valid:
+        raise Refused("damage_type must be one of: " + ", ".join(valid))
+    min_share = float(req.get("min_share", 50))
+    if not 0 <= min_share <= 100:
+        raise Refused("min_share is a percent, 0 to 100")
+    tag = (req.get("tag") or "").strip().lower()
+    tags = skill_tags(load_catalogue())
+    wanted_tags = {k.lower() for k in TYPE_GROUPS.get(req.get("tag") or "", [])} or ({tag} if tag else set())
+    rows, unknown = [], 0
+    for r in load_atlas():
+        if not r.get("ok") or damage(r) <= 0:
+            continue
+        if req.get("ascendancy") and r["ascendancy"] != req["ascendancy"]:
+            continue
+        if req.get("skill") and r["skill"] != find_skill(req["skill"])[0]["skill"]:
+            continue
+        if wanted_tags and not (wanted_tags & tags.get(r["skill"], set())):
+            continue
+        if kind:
+            share = type_share(r, kind)
+            if share is None:
+                unknown += 1
+                continue
+            if share < min_share:
+                continue
+        rows.append(r)
+    rows.sort(key=damage, reverse=True)
+    rows = rows[: int(req.get("limit") or 30)]
+    label = " ".join(x for x in [f"tag {req['tag']}" if req.get("tag") else "",
+                                  f"{kind} >= {min_share:g}%" if kind else "",
+                                  req.get("ascendancy") or "", req.get("skill") or ""] if x) or "all"
+    lines = [f"# Best builds: {label} ({POINTS} points)", "",
+             "| # | Ascendancy | Skill | DPS | " + " | ".join(DAMAGE_TYPES) + " | Supports |",
+             "|---:|---|---|---:|" + "---:|" * len(DAMAGE_TYPES) + "---|"]
+    for i, r in enumerate(rows, 1):
+        shares = " | ".join(f"{type_share(r, k):.0f}%" if type_share(r, k) is not None else "?" for k in DAMAGE_TYPES)
+        lines.append(f"| {i} | {r['ascendancy']} | {r['skill']} | {damage(r):,.0f} | {shares} | {', '.join(r.get('supports') or [])} |")
+    if unknown:
+        lines += ["", f"{unknown} builds have no damage breakdown yet (computed before it existed) and are left out."]
+    name = "atlas_migliori_" + "_".join(x.replace(" ", "") for x in label.split()).replace("%", "").replace(">=", "min")
+    write(name + ".md", "\n".join(lines) + "\n")
+    print("\n".join(lines))
+    print(f"\nSaved {name}.md ({len(rows)} rows).")
+
+
 def export_command(req):
     """Data of the web page (WebAddons/atlante): one file per class in the data folder, under 1 MiB each."""
     reviews = load_reviews()
@@ -461,7 +529,9 @@ def export_points(points, web):
         classes.setdefault(r["class"], []).append({
             "a": r["ascendancy"], "s": r["skill"], "g": r["gear"], "d": round(damage(r)), "e": round(s.get("TotalEHP", 0)),
             "l": round(s.get("Life", 0)), "es": round(s.get("EnergyShield", 0)), "sp": r.get("supports") or [],
-            "n": r.get("notables") or [], "w": len(r.get("warnings") or []), "ok": bool(r.get("ok")), "pp": link})
+            "n": r.get("notables") or [], "w": len(r.get("warnings") or []), "ok": bool(r.get("ok")), "pp": link,
+            # damage shares in percent: Physical, Fire, Cold, Lightning, Chaos (absent for rows computed before)
+            "dt": [round(s[f"Share{k}"]) for k in DAMAGE_TYPES] if all(f"Share{k}" in s for k in DAMAGE_TYPES) else None})
     prefix = "atlas_" if points == REFERENCE_POINTS else f"punti{points}_"
     for name, items in classes.items():
         (web / f"{prefix}{name}.json").write_text(json.dumps({"class": name, "points": points, "rows": items},
@@ -505,7 +575,7 @@ COMMANDS = {
     "overview": overview, "skill": skill_command, "ascendancy": ascendancy_command, "build": build_command,
     "eval": lambda r: engine_command("eval", r), "optimize": lambda r: engine_command("optimize", r),
     "skill_info": lambda r: engine_command("skill_info", r), "search_tree": lambda r: engine_command("search_tree", r),
-    "review": review_command, "export": export_command, "compute": compute_command,
+    "review": review_command, "export": export_command, "compute": compute_command, "best": best_command,
 }
 
 

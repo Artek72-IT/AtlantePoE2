@@ -240,6 +240,47 @@ function setTravelFactor(out)
 	return out
 end
 
+-- The damage by type, as shares of the total (0..1): hits split by the average hit of each type, damage over time by
+-- the type of each ailment or dot (ignite and burning ground fire; bleed and corrupting blood physical; poison,
+-- caustic ground and decay chaos; the skill's own dot by its type). From the output that damage() counts.
+local DAMAGE_TYPES = { "Physical", "Fire", "Cold", "Lightning", "Chaos" }
+local function damageShares(out)
+	if type(out.Minion) == "table" and (out.Minion.CombinedDPS or 0) > (out.CombinedDPS or 0) then out = out.Minion end
+	local amounts = {}
+	for _, kind in ipairs(DAMAGE_TYPES) do amounts[kind] = 0 end
+	local dots = {
+		Fire = (out.TotalIgniteDPS or out.IgniteDPS or 0) + (out.BurningGroundDPS or 0),
+		Physical = (out.TotalBleedDPS or out.BleedDPS or 0) + (out.CorruptingBloodDPS or 0),
+		Chaos = (out.TotalPoisonDPS or out.PoisonDPS or 0) + (out.CausticGroundDPS or 0) + (out.DecayDPS or 0),
+	}
+	local ownDot, ownDotTypes = out.TotalDot or 0, 0
+	for _, kind in ipairs(DAMAGE_TYPES) do ownDotTypes = ownDotTypes + (out[kind .. "Dot"] or 0) end
+	local dotTotal = ownDot
+	for kind, value in pairs(dots) do amounts[kind] = amounts[kind] + value dotTotal = dotTotal + value end
+	for _, kind in ipairs(DAMAGE_TYPES) do
+		if ownDotTypes > 0 then amounts[kind] = amounts[kind] + ownDot * (out[kind .. "Dot"] or 0) / ownDotTypes end
+	end
+	local hits = math.max((out.CombinedDPS or out.TotalDPS or 0) - math.min(dotTotal, out.TotalDotDPS or dotTotal), 0)
+	-- attacks keep the average hit of each type in the output of each hand
+	local hitAverage, hitTotal = {}, 0
+	for _, kind in ipairs(DAMAGE_TYPES) do
+		local key = kind .. "HitAverage"
+		local value = out[key] or 0
+		if value == 0 then
+			value = (type(out.MainHand) == "table" and out.MainHand[key] or 0) + (type(out.OffHand) == "table" and out.OffHand[key] or 0)
+		end
+		hitAverage[kind], hitTotal = value, hitTotal + value
+	end
+	if hitTotal > 0 then
+		for _, kind in ipairs(DAMAGE_TYPES) do amounts[kind] = amounts[kind] + hits * hitAverage[kind] / hitTotal end
+	end
+	local total = 0
+	for _, kind in ipairs(DAMAGE_TYPES) do total = total + amounts[kind] end
+	local shares = {}
+	for _, kind in ipairs(DAMAGE_TYPES) do shares[kind] = total > 0 and amounts[kind] / total or 0 end
+	return shares
+end
+
 local function damage(out)
 	if out.AtlasComboDPS then return out.AtlasComboDPS end
 	local dps = (out.CombinedDPS or out.TotalDPS or 0) * (out.AtlasTrapFactor or 1) * (out.AtlasTravelFactor or 1)
@@ -265,6 +306,8 @@ local function summary()
 	elseif out.AtlasTrapFactor then   -- a trap: the damage of one trap, the traps per second and the rearm chance used
 		stats.TrapsPerSecond, stats.RearmChance, stats.TrapFactor = out.AtlasTrapsPerSecond, out.AtlasRearmChance, out.AtlasTrapFactor
 	end
+	-- the share of each damage type, in percent: SharePhysical, ShareFire, ShareCold, ShareLightning, ShareChaos
+	for kind, share in pairs(out.AtlasDamageShares or damageShares(out)) do stats["Share" .. kind] = share * 100 end
 	if out.AtlasTravelFactor then   -- a skill triggered by distance travelled: its triggers per second
 		stats.TriggersPerSecond, stats.TravelFactor = out.AtlasTriggersPerSecond, out.AtlasTravelFactor
 	end
@@ -388,8 +431,14 @@ function setCombo(out, override)
 		total, rate = total + dps, rate + part.AtlasTrapsPerSecond
 		hazards = hazards + part.AtlasTrapsPerSecond * (1 + part.AtlasRearmChance / 100)
 		parts[#parts + 1] = { skill = source.name, dps = dps, trapsPerSecond = part.AtlasTrapsPerSecond,
-			rearmChance = part.AtlasRearmChance }
+			rearmChance = part.AtlasRearmChance, shares = damageShares(part) }
 	end
+	local shares = {}
+	for _, kind in ipairs(DAMAGE_TYPES) do
+		shares[kind] = 0
+		for _, part in ipairs(parts) do shares[kind] = shares[kind] + (total > 0 and part.shares[kind] * part.dps / total or 0) end
+	end
+	out.AtlasDamageShares = shares
 	out.AtlasComboDPS, out.AtlasComboParts = total, parts
 	out.AtlasTrapsPerSecond, out.AtlasHazardsPerSecond = rate, hazards
 	return out

@@ -236,7 +236,7 @@ function render() {
   const counts = Object.values(reviews).reduce((m, r) => (m[r.status] = (m[r.status] || 0) + 1, m), {});
   $('tReviews').textContent = int.format(Object.keys(reviews).length);
   $('tReviewsNote').textContent = Object.entries(counts).map(([k, v]) => `${v} ${(STATUS[k] || k).toLowerCase()}`).join(', ') || 'nessuna';
-  ({map: renderMap, skill: renderSkill, asc: renderAsc, cards: renderCards, reviews: renderReviews})[D.view](groups);
+  ({map: renderMap, skill: renderSkill, asc: renderAsc, best: renderBest, cards: renderCards, reviews: renderReviews})[D.view](groups);
 }
 
 function renderMap(groups) {
@@ -297,24 +297,91 @@ function renderMap(groups) {
   $('heat').replaceChildren(skills.length ? table : make('p', 'note', 'Nessuna combinazione calcolata.'));
 }
 
-// The poeplanner.com link of a build (passive tree and ascendancy): the frame cannot open other sites, so the link is
-// shown in a field and copied with a button.
+// The poeplanner.com link of a build (passive tree and ascendancy). The frame cannot open other sites: Apri asks the
+// dashboard, which opens it in a new tab because addon.json declares poeplanner.com in "links". Copia copies it.
 function plannerLink(url) {
   const box = make('span', 'planner');
-  const field = make('input');
-  field.readOnly = true; field.value = url; field.title = 'Albero passivo su poeplanner.com';
+  const open = make('button', 'link', 'Apri');
+  open.type = 'button'; open.title = 'Apri l\'albero passivo su poeplanner.com in una nuova scheda';
+  open.addEventListener('click', () => parent.postMessage({type: 'asm-addon-open', url}, '*'));
   const copy = make('button', 'link', 'Copia');
-  copy.type = 'button';
+  copy.type = 'button'; copy.title = 'Copia il link';
   copy.addEventListener('click', () => {
+    const field = make('textarea');
+    field.value = url; field.className = 'offscreen';
+    document.body.append(field);
     field.select();
     let done = false;
     try { done = document.execCommand('copy'); } catch { done = false; }
-    copy.textContent = done ? 'Copiato' : 'Selezionato: Ctrl+C';
+    field.remove();
+    copy.textContent = done ? 'Copiato' : 'Non copiato';
     setTimeout(() => { copy.textContent = 'Copia'; }, 2500);
   });
-  field.addEventListener('focus', () => field.select());
-  box.append(field, copy);
+  box.append(open, copy);
   return box;
+}
+
+/* ---------- best builds by damage type ---------- */
+// dt in each row: the share in percent of Physical, Fire, Cold, Lightning, Chaos (null for rows computed before).
+const DAMAGE = [['Physical', 'Fisico'], ['Fire', 'Fuoco'], ['Cold', 'Freddo'], ['Lightning', 'Fulmine'], ['Chaos', 'Caos']];
+const ELEMENTAL = ['Fire', 'Cold', 'Lightning'];
+function typeShare(row, kind) {
+  if (!row.dt) return null;
+  const kinds = kind === 'Elemental' ? ELEMENTAL : [kind];
+  return kinds.reduce((sum, k) => sum + row.dt[DAMAGE.findIndex(([d]) => d === k)], 0);
+}
+function typeBar(row) {
+  const bar = make('span', 'types');
+  if (!row.dt) { bar.textContent = '—'; bar.title = 'Ripartizione non calcolata'; return bar; }
+  bar.title = DAMAGE.map(([, name], i) => `${name} ${row.dt[i]}%`).filter((_, i) => row.dt[i] > 0).join(', ');
+  bar.setAttribute('aria-label', bar.title);
+  DAMAGE.forEach(([kind], i) => {
+    if (row.dt[i] <= 0) return;
+    const part = make('span', 'type-' + kind.toLowerCase());
+    part.style.width = row.dt[i] + '%';
+    bar.append(part);
+  });
+  return bar;
+}
+function renderBest() {
+  const tags = tagOptions().filter(o => o.t !== 'Elemental');
+  fillSelect($('bTag'), [{label: 'Elementale (fuoco, freddo, fulmine)', value: 'Elemental'},
+    ...tags.map(o => ({label: `${tagName(o.t)} (${o.n})`, value: o.t}))], 'Tutti');
+  fillSelect($('bAsc'), ascendancies().map(({a, c}) => ({label: `${a} (${c})`, value: a})), 'Tutte');
+  for (const id of ['bTag', 'bType', 'bShare', 'bAsc']) $(id).onchange = renderBest;
+  $('bShare').disabled = !$('bType').value;
+  const tag = $('bTag').value, kind = $('bType').value, min = Number($('bShare').value), asc = $('bAsc').value;
+  const wanted = tag === 'Elemental' ? ELEMENTAL : tag ? [tag] : [];
+  let unknown = 0;
+  const rows = D.rows.filter(r => {
+    if (!r.ok || !(r.d > 0) || (asc && r.a !== asc)) return false;
+    if (wanted.length && !skillTags(r.s).some(t => wanted.includes(t))) return false;
+    if (!kind) return true;
+    const share = typeShare(r, kind);
+    if (share == null) { unknown++; return false; }
+    return share >= min;
+  }).sort((a, b) => b.d - a.d).slice(0, 100);
+  $('bLegend').replaceChildren(...DAMAGE.map(([kind, name]) => {
+    const item = make('span', 'legend-item');
+    item.append(make('span', 'swatch type-' + kind.toLowerCase()), document.createTextNode(name));
+    return item;
+  }));
+  const body = $('bestTable').tBodies[0];
+  body.replaceChildren(...rows.map((r, i) => {
+    const tr = make('tr');
+    const skill = make('td');
+    const button = make('button', 'link', r.s);
+    button.addEventListener('click', () => { D.skill = r.s; showView('skill'); });
+    skill.append(button);
+    const types = make('td'); types.append(typeBar(r));
+    const tree = make('td'); if (r.pp) tree.append(plannerLink(r.pp));
+    tr.append(make('td', 'num', String(i + 1)), make('td', '', r.a), skill, make('td', '', gearName(r.g)),
+      make('td', 'num', int.format(r.d)), types, make('td', 'small', (r.sp || []).join(', ')), tree);
+    return tr;
+  }));
+  $('bestNote').textContent = (rows.length ? '' : 'Nessuna build con questi filtri. ') +
+    (unknown ? `${unknown} build non hanno ancora la ripartizione per tipo e sono escluse.` : '') +
+    (rows.length === 100 ? ' Mostrate le prime 100.' : '');
 }
 
 function renderSkill(groups) {
