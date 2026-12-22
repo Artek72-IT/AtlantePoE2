@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
 	<Build ascendClassName="Knight" characterLevelAutoMode="false" className="Duelist" level="90" mainSocketGroup="1" targetVersion="0_1" viewMode="TREE">
-		<PlayerStat stat="AverageDamage" value="31448.180473035"/>
-		<PlayerStat stat="AverageBurstDamage" value="31448.180473035"/>
-		<PlayerStat stat="Speed" value="1.7812"/>
-		<PlayerStat stat="PreEffectiveCritChance" value="5"/>
-		<PlayerStat stat="CritChance" value="5"/>
-		<PlayerStat stat="CritMultiplier" value="3.06"/>
+		<PlayerStat stat="AverageDamage" value="58663.628325143"/>
+		<PlayerStat stat="AverageBurstDamage" value="58663.628325143"/>
+		<PlayerStat stat="Speed" value="1.314"/>
+		<PlayerStat stat="PreEffectiveCritChance" value="5.75"/>
+		<PlayerStat stat="CritChance" value="5.75"/>
+		<PlayerStat stat="CritMultiplier" value="3.94"/>
 		<PlayerStat stat="HitChance" value="100"/>
-		<PlayerStat stat="TotalDPS" value="56015.499058569"/>
+		<PlayerStat stat="TotalDPS" value="77084.007619239"/>
 		<PlayerStat stat="TotalDot" value="0"/>
 		<PlayerStat stat="TotalDotDPS" value="0"/>
 		<PlayerStat stat="CullingDPS" value="0"/>
 		<PlayerStat stat="ReservationDPS" value="0"/>
-		<PlayerStat stat="CombinedAvg" value="31448.180473035"/>
-		<PlayerStat stat="AreaOfEffectRadiusMetres" value="4"/>
+		<PlayerStat stat="CombinedAvg" value="58663.628325143"/>
+		<PlayerStat stat="AreaOfEffectRadiusMetres" value="2.8"/>
 		<PlayerStat stat="ManaCost" value="0"/>
 		<PlayerStat stat="ManaPercentCost" value="0"/>
 		<PlayerStat stat="ManaPerSecondCost" value="0"/>
@@ -27,51 +27,51 @@
 		<PlayerStat stat="ESPercentCost" value="0"/>
 		<PlayerStat stat="ESPerSecondCost" value="0"/>
 		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
-		<PlayerStat stat="WardCost" value="186"/>
+		<PlayerStat stat="WardCost" value="0"/>
 		<PlayerStat stat="WardPercentCost" value="0"/>
-		<PlayerStat stat="WardPerSecondCost" value="331.3032"/>
+		<PlayerStat stat="WardPerSecondCost" value="0"/>
 		<PlayerStat stat="RageCost" value="0"/>
 		<PlayerStat stat="SoulCost" value="0"/>
-		<PlayerStat stat="Str" value="294"/>
+		<PlayerStat stat="Str" value="276"/>
 		<PlayerStat stat="ReqStr" value="163"/>
-		<PlayerStat stat="Dex" value="108"/>
+		<PlayerStat stat="Dex" value="86"/>
 		<PlayerStat stat="ReqDex" value="86"/>
-		<PlayerStat stat="Int" value="79"/>
+		<PlayerStat stat="Int" value="67"/>
 		<PlayerStat stat="ReqInt" value="41"/>
 		<PlayerStat stat="Devotion" value="0"/>
 		<PlayerStat stat="Tribute" value="0"/>
-		<PlayerStat stat="TotalEHP" value="14044.749693647"/>
-		<PlayerStat stat="PhysicalMaximumHitTaken" value="3237"/>
-		<PlayerStat stat="LightningMaximumHitTaken" value="11057"/>
-		<PlayerStat stat="FireMaximumHitTaken" value="11057"/>
-		<PlayerStat stat="ColdMaximumHitTaken" value="11057"/>
-		<PlayerStat stat="ChaosMaximumHitTaken" value="3805"/>
-		<PlayerStat stat="MainHandAccuracy" value="1874"/>
+		<PlayerStat stat="TotalEHP" value="9053.0522900949"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="3064"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="10754"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="10754"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="10754"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="3728"/>
+		<PlayerStat stat="MainHandAccuracy" value="1470"/>
 		<PlayerStat stat="Nightguard" value="0"/>
 		<PlayerStat stat="ReservedNightguard" value="0"/>
 		<PlayerStat stat="Spirit" value="100"/>
 		<PlayerStat stat="SpiritUnreserved" value="70"/>
 		<PlayerStat stat="SpiritUnreservedPercent" value="70"/>
-		<PlayerStat stat="Life" value="2545"/>
+		<PlayerStat stat="Life" value="2507"/>
 		<PlayerStat stat="Spec:LifeInc" value="5"/>
-		<PlayerStat stat="LifeUnreserved" value="2545"/>
-		<PlayerStat stat="LifeRecoverable" value="2545"/>
+		<PlayerStat stat="LifeUnreserved" value="2507"/>
+		<PlayerStat stat="LifeRecoverable" value="2507"/>
 		<PlayerStat stat="LifeUnreservedPercent" value="100"/>
-		<PlayerStat stat="LifeRegenRecovery" value="12.7"/>
+		<PlayerStat stat="LifeRegenRecovery" value="0"/>
 		<PlayerStat stat="LifeLeechGainPerHit" value="0"/>
 		<PlayerStat stat="LifeLeechAmountTotal" value="0"/>
 		<PlayerStat stat="LifeLeechDuration" value="1"/>
-		<PlayerStat stat="Mana" value="575"/>
+		<PlayerStat stat="Mana" value="550"/>
 		<PlayerStat stat="Spec:ManaInc" value="0"/>
-		<PlayerStat stat="ManaUnreserved" value="575"/>
+		<PlayerStat stat="ManaUnreserved" value="550"/>
 		<PlayerStat stat="ManaUnreservedPercent" value="100"/>
-		<PlayerStat stat="ManaRegenRecovery" value="23"/>
+		<PlayerStat stat="ManaRegenRecovery" value="22"/>
 		<PlayerStat stat="ManaLeechGainPerHit" value="0"/>
 		<PlayerStat stat="ManaLeechAmountTotal" value="0"/>
 		<PlayerStat stat="ManaLeechDuration" value="1"/>
-		<PlayerStat stat="EnergyShield" value="104"/>
-		<PlayerStat stat="EnergyShieldRecoveryCap" value="104"/>
-		<PlayerStat stat="Spec:EnergyShieldInc" value="0"/>
+		<PlayerStat stat="EnergyShield" value="57"/>
+		<PlayerStat stat="EnergyShieldRecoveryCap" value="57"/>
+		<PlayerStat stat="Spec:EnergyShieldInc" value="-45"/>
 		<PlayerStat stat="EnergyShieldRegenRecovery" value="0"/>
 		<PlayerStat stat="EnergyShieldLeechGainPerHit" value="0"/>
 		<PlayerStat stat="EnergyShieldLeechAmountTotal" value="0"/>
@@ -79,20 +79,20 @@
 		<PlayerStat stat="Ward" value="447"/>
 		<PlayerStat stat="WardRegenRecovery" value="22.4"/>
 		<PlayerStat stat="RageRegenRecovery" value="0"/>
-		<PlayerStat stat="Evasion" value="508"/>
-		<PlayerStat stat="Spec:EvasionInc" value="42"/>
-		<PlayerStat stat="EvadeChance" value="5"/>
-		<PlayerStat stat="MeleeEvadeChance" value="5"/>
-		<PlayerStat stat="ProjectileEvadeChance" value="5"/>
-		<PlayerStat stat="SpellEvadeChance" value="5"/>
-		<PlayerStat stat="SpellProjectileEvadeChance" value="5"/>
+		<PlayerStat stat="Evasion" value="368"/>
+		<PlayerStat stat="Spec:EvasionInc" value="5"/>
+		<PlayerStat stat="EvadeChance" value="4"/>
+		<PlayerStat stat="MeleeEvadeChance" value="4"/>
+		<PlayerStat stat="ProjectileEvadeChance" value="4"/>
+		<PlayerStat stat="SpellEvadeChance" value="4"/>
+		<PlayerStat stat="SpellProjectileEvadeChance" value="4"/>
 		<PlayerStat stat="DeflectionRating" value="0"/>
 		<PlayerStat stat="DeflectChance" value="0"/>
-		<PlayerStat stat="Armour" value="1479"/>
-		<PlayerStat stat="Spec:ArmourInc" value="117"/>
-		<PlayerStat stat="PhysicalDamageReduction" value="13"/>
-		<PlayerStat stat="EffectiveBlockChance" value="51"/>
-		<PlayerStat stat="EffectiveSpellBlockChance" value="51"/>
+		<PlayerStat stat="Armour" value="545"/>
+		<PlayerStat stat="Spec:ArmourInc" value="-15"/>
+		<PlayerStat stat="PhysicalDamageReduction" value="5"/>
+		<PlayerStat stat="EffectiveBlockChance" value="29"/>
+		<PlayerStat stat="EffectiveSpellBlockChance" value="29"/>
 		<PlayerStat stat="AttackDodgeChance" value="0"/>
 		<PlayerStat stat="SpellDodgeChance" value="0"/>
 		<PlayerStat stat="EffectiveSpellSuppressionChance" value="0"/>
@@ -104,7 +104,7 @@
 		<PlayerStat stat="LightningResistOverCap" value="5"/>
 		<PlayerStat stat="ChaosResist" value="20"/>
 		<PlayerStat stat="ChaosResistOverCap" value="0"/>
-		<PlayerStat stat="EffectiveMovementSpeedMod" value="1.162"/>
+		<PlayerStat stat="EffectiveMovementSpeedMod" value="1.218"/>
 		<PlayerStat stat="PresenceRadiusMetres" value="4"/>
 		<PlayerStat stat="FullDPS" value="0"/>
 		<PlayerStat stat="FullDotDPS" value="0"/>
@@ -217,49 +217,6 @@
 	<Items activeItemSet="1" showStatDifferences="true" weaponSet="1">
 		<Item id="1">
 			Rarity: RARE
-Atlas Ring
-Gold Ring
-Item Level: 82
-LevelReq: 40
-Implicits: 0
-+60 to maximum Life
-+40% to Fire Resistance
-+30 to Dexterity
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-		</Item>
-		<Item id="2">
-			Rarity: RARE
-Atlas Ring
-Gold Ring
-Item Level: 82
-LevelReq: 40
-Implicits: 0
-+60 to maximum Life
-+40% to Cold Resistance
-+30 to Intelligence
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-		</Item>
-		<Item id="3">
-			Rarity: RARE
-Atlas Belt
-Heavy Belt
-Charm Slots: 0
-Item Level: 82
-LevelReq: 50
-Implicits: 0
-+90 to maximum Life
-+40% to Lightning Resistance
-+30 to Strength
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-		</Item>
-		<Item id="4">
-			Rarity: RARE
 Atlas Shield Mace
 Fortified Hammer
 Item Level: 82
@@ -277,7 +234,7 @@ Adds 25 to 45 Physical Damage
 			<ModRange id="4" range="0.5"/>
 			<ModRange id="5" range="0.5"/>
 		</Item>
-		<Item id="5">
+		<Item id="2">
 			Rarity: RARE
 Atlas Amulet
 Gold Amulet
@@ -289,7 +246,7 @@ Implicits: 0
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 		</Item>
-		<Item id="6">
+		<Item id="3">
 			Rarity: RARE
 Atlas Helmet
 Runeforged Grand Visage
@@ -308,7 +265,7 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="7">
+		<Item id="4">
 			Rarity: RARE
 Atlas Shield
 Tawhoan Tower Shield
@@ -320,7 +277,7 @@ Implicits: 0
 +80 to maximum Life
 			<ModRange id="1" range="0.5"/>
 		</Item>
-		<Item id="8">
+		<Item id="5">
 			Rarity: RARE
 Atlas Body
 Runeforged Grand Regalia
@@ -339,7 +296,7 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="9">
+		<Item id="6">
 			Rarity: RARE
 Atlas Gloves
 Runeforged Grand Manchettes
@@ -358,7 +315,7 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="10">
+		<Item id="7">
 			Rarity: RARE
 Atlas Boots
 Runeforged Grand Cuisses
@@ -377,22 +334,65 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
+		<Item id="8">
+			Rarity: RARE
+Atlas Ring
+Gold Ring
+Item Level: 82
+LevelReq: 40
+Implicits: 0
++60 to maximum Life
++40% to Fire Resistance
++30 to Dexterity
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+		</Item>
+		<Item id="9">
+			Rarity: RARE
+Atlas Ring
+Gold Ring
+Item Level: 82
+LevelReq: 40
+Implicits: 0
++60 to maximum Life
++40% to Cold Resistance
++30 to Intelligence
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+		</Item>
+		<Item id="10">
+			Rarity: RARE
+Atlas Belt
+Heavy Belt
+Charm Slots: 0
+Item Level: 82
+LevelReq: 50
+Implicits: 0
++90 to maximum Life
++40% to Lightning Resistance
++30 to Strength
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+		</Item>
 		<ItemSet id="1" title="Default" weaponSet="1">
-			<Slot itemId="4" itemPbURL="" name="Weapon 1"/>
+			<Slot itemId="1" itemPbURL="" name="Weapon 1"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
-			<Slot itemId="7" itemPbURL="" name="Weapon 2"/>
+			<Slot itemId="4" itemPbURL="" name="Weapon 2"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
-			<Slot itemId="6" itemPbURL="" name="Helmet"/>
-			<Slot itemId="8" itemPbURL="" name="Body Armour"/>
-			<Slot itemId="9" itemPbURL="" name="Gloves"/>
-			<Slot itemId="10" itemPbURL="" name="Boots"/>
-			<Slot itemId="5" itemPbURL="" name="Amulet"/>
-			<Slot itemId="1" itemPbURL="" name="Ring 1"/>
-			<Slot itemId="2" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="3" itemPbURL="" name="Helmet"/>
+			<Slot itemId="5" itemPbURL="" name="Body Armour"/>
+			<Slot itemId="6" itemPbURL="" name="Gloves"/>
+			<Slot itemId="7" itemPbURL="" name="Boots"/>
+			<Slot itemId="2" itemPbURL="" name="Amulet"/>
+			<Slot itemId="8" itemPbURL="" name="Ring 1"/>
+			<Slot itemId="9" itemPbURL="" name="Ring 2"/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
-			<Slot itemId="3" itemPbURL="" name="Belt"/>
+			<Slot itemId="10" itemPbURL="" name="Belt"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
@@ -419,11 +419,11 @@ Implicits: 0
 		<SkillSet id="1">
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="2" mainActiveSkillCalcs="2" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemArcaneParry" level="20" nameSpec="Arcane Parry" quality="0" skillId="ArcaneParryPlayer" variantId="ArcaneParry"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" variantId="BrutalitySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemHeavySwing" level="1" nameSpec="Heavy Swing" quality="0" skillId="SupportMeleePhysicalDamagePlayer" variantId="MeleePhysicalDamageSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityThree" level="1" nameSpec="Pure Brutality" quality="0" skillId="SupportBrutalityPlayerThree" variantId="BrutalitySupportThree"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemCloseCombatTwo" level="1" nameSpec="Close Combat II" quality="0" skillId="SupportCloseCombatPlayerTwo" variantId="CloseCombatSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" variantId="HeftSupport"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemChaosInfusion" level="1" nameSpec="Chaos Attunement" quality="0" skillId="SupportAddedChaosDamagePlayer" variantId="AddedChaosDamageSupport"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemRunicInfusion" level="1" nameSpec="Runic Infusion" quality="0" skillId="SupportRunicInfusionPlayer" variantId="RunicInfusionSupport"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="true" set3="true" source="Tree:36189">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemCulturalBannerMaraketh" level="20" nameSpec="Maraketh Standard" quality="0" skillId="CulturalBannerMarakethPlayer" variantId="CulturalBannerMaraketh"/>
@@ -440,14 +440,14 @@ Implicits: 0
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="2" ascendancyInternalId="Duelist2" classId="3" classInternalId="3" masteryEffects="" nodes="97,244,2455,2847,3652,3660,3731,5800,6689,7721,8600,9020,9217,10247,10273,10602,11037,12465,12817,13081,13474,14254,14460,16084,16168,16538,16618,16725,16845,17029,17417,18073,18505,18629,19198,19223,21755,21871,22967,22975,23702,24511,24871,25213,25374,25482,26176,26532,27439,28370,28510,30040,30390,31189,32885,33974,33978,34061,36027,36163,36189,36629,37767,39210,39383,39517,40292,41657,42354,43149,43650,43843,44330,44605,44659,44707,45090,45272,45599,45969,45992,46696,48588,48635,49023,49198,49696,50986,51048,51702,51735,51847,52125,52354,52442,53386,54232,54282,54785,54811,55802,55891,56016,56608,56714,56910,57039,57196,57388,57552,58814,59779,59915,60095,60122,60620,61281,61490,63114,63526,63731,64327,64665" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="2" ascendancyInternalId="Duelist2" classId="3" classInternalId="3" masteryEffects="" nodes="1990,2408,2455,3458,3597,3640,3731,4743,7294,7353,7741,8092,8560,9046,9217,9941,10733,10909,11037,11825,12253,13081,13799,14262,14267,15395,15671,16150,16489,16538,17101,17372,17686,17724,18055,19198,19223,19442,21280,21755,21871,25055,25170,25213,25362,25458,26068,26786,27500,27513,27705,28050,28272,28556,30820,31189,31273,33974,34282,34702,34853,35696,35901,35985,35987,36189,36576,37026,37389,37568,37644,38025,39210,39307,39383,39495,39569,39986,41017,41210,41512,41580,42118,42500,42658,43575,43578,44330,44553,44605,45012,45370,45609,46386,46874,48401,48568,48588,48635,48773,49657,50986,51847,53150,53996,54984,55891,56761,56776,57039,57933,59028,59881,59915,60095,60122,61281,61312,62438,63526,63888,64462,64665" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgMCeQBhAPQJlwsfDkQOTA6TFqgaIR4pIZgjPCQBKAcoISlqKx0wsTIRMxk0ojeuOHw-1D8oQJpA6kFVQc1ChUQJRplISUjFSv5LF1T7VW9Zt1m_XJZfv2EnYn1jHmOKZkBnpGsvbtJvXnVYdrZ51YB1hLaEuoUNjLuNQ41djxWTh5kqml2dZKK5pXKojaqCq0OtKq49rnOuo7AisNiyH7ORs6i2aL3Mvfu_f8AuwiDHaMn2yhfKh8udzILM2tCK09jUCtYB1hvZ-tpT2tDdIN2K3k7ez99s4Czg0OW-6YPqC-q_6trszO9h8DL2ivgm-PP7R_yZAAA=
+				https://www.pathofexile.com/passive-skill-tree/AAAABgMCeQfGCWgJlw2CDg0OOA6TEoccfhy5Hj0fnCFwI1YkASbVKe0qnSsdLjEv3TMZNec3tje7PCM9Nz8WQGlAmkLNQ9xFFkU8RodK_ksXS_JTIFT7VW9h32JSYn1jEmNyZdRoomtsa3lsOW2SbnBvjHhkedV6KYS2heqHjogli3CMPYyRjJONXY7gkKKSDZLAkwyUiZkqmYuaR5qRnDKgOaD6oiiibKSGpgSmoqo3qjqtKq4Jrj2v1LE6sim1MrcavRG9uL3Mvfu-hcH5yofPntLs1sjaU9253cjez-JN5pTp6eoL6r_q2u9h74Dz5vgm-ZD7zvyZAAA=
 			</URL>
 			<Sockets/>
 			<Overrides>
 				<VariantOverride effectId="20710" nodeId="36189"/>
-				<AttributeOverride dexNodes="" intNodes="" strNodes="2847,8600,10247,16168,16725,16845,21755,22975,25374,27439,28370,28510,36629,44659,45969,48635,51048,52125,54232,54282,54811,55802,56608,58814,61490,63114,63526"/>
+				<AttributeOverride dexNodes="" intNodes="" strNodes="2408,7741,10909,11825,12253,14262,14267,15671,16489,21280,21755,26786,27500,27705,28050,28556,35696,35901,41017,42118,42500,42658,48401,48568,48635,48773,49657,54984,59881,61312,63526,63888"/>
 			</Overrides>
 		</Spec>
 	</Tree>

@@ -12,6 +12,34 @@ local GEAR = dofile(DIR .. "/gear_profiles.lua")
 local build = pob.newBuild()
 local data = build.data
 
+-- Skill flags of the statistics sets that Path of Building ships with empty baseFlags (535 sets of 1.0 skills, among
+-- them Fire Trap, Freezing Trap and Blade Vortex). It falls back only to hit and attack, so these skills had no Area,
+-- Spell, Melee or Projectile flag and the passives for that damage did not count: "increased Area Damage" did nothing
+-- for a trap's explosion. The flags are taken from the skill: area from the game's own "is_area_damage" statistic,
+-- projectile from "base_is_projectile", spell from the Spell type (not for attacks), melee from the Melee type (only
+-- for attacks). Sets that have flags are left as Path of Building gives them.
+do
+	local fixed = 0
+	for _, effect in pairs(data.skills) do
+		if not effect.support then
+			local types = effect.skillTypes or {}
+			for _, set in pairs(effect.statSets or {}) do
+				if next(set.baseFlags or {}) == nil then
+					local stats = {}
+					for _, name in ipairs(set.stats or {}) do stats[name] = true end
+					local flags = {}
+					if stats.is_area_damage then flags.area = true end
+					if stats.base_is_projectile then flags.projectile = true end
+					if types[SkillType.Spell] and not types[SkillType.Attack] then flags.spell = true end
+					if types[SkillType.Melee] and types[SkillType.Attack] then flags.melee = true end
+					if next(flags) then set.baseFlags = flags; fixed = fixed + 1 end
+				end
+			end
+		end
+	end
+	AtlasFlagFixes = fixed
+end
+
 -- Lines of the passive tree that Path of Building does not read: "Hazards/Traps have X% Surpassing Chance to Rearm",
 -- taken as its hazard rearm chance (of the throw of a trap). The nodes are parsed again with these lines.
 do
@@ -509,6 +537,7 @@ function setAttributes(choice)
 	recalc()
 end
 
+local refineAttributes
 function balanceAttributes(objective, tryEvery)
 	local ids = {}
 	for id, node in pairs(build.spec.allocNodes) do if node.isAttribute then ids[#ids + 1] = id end end
@@ -545,6 +574,42 @@ function balanceAttributes(objective, tryEvery)
 	freeAttribute = bestFree
 	build.spec.attributeIndex = bestFree
 	setAttributes(best)
+	if tryEvery == "refine" then refineAttributes(objective, ids, best, bestScore) end
+end
+
+-- A mixed split: the plan above puts every free node on one attribute, but an attribute can stop paying before the
+-- last node (Dexterity of an attack: accuracy up to 100% chance to hit, then nothing; Strength: life). Moves groups of
+-- nodes (half of them, then fewer, down to one) from one attribute to another while the score grows.
+refineAttributes = function(objective, ids, choice, current)
+	local improved = true
+	while improved do
+		improved = false
+		for from = 1, 3 do
+			for to = 1, 3 do
+				if from ~= to then
+					local count = 0
+					for _, id in ipairs(ids) do if choice[id] == from then count = count + 1 end end
+					local step = math.ceil(count / 2)
+					while step >= 1 do
+						local moved, trial = 0, {}
+						for _, id in ipairs(ids) do
+							trial[id] = choice[id]
+							if choice[id] == from and moved < step then trial[id] = to moved = moved + 1 end
+						end
+						if moved == 0 then break end
+						setAttributes(trial)
+						local value = score(build.calcsTab.mainOutput, objective)
+						if value > current * 1.0001 then
+							choice, current, improved = trial, value, true
+						else
+							step = step == 1 and 0 or math.ceil(step / 2)
+						end
+					end
+				end
+			end
+		end
+	end
+	setAttributes(choice)
 end
 
 local function optimizeTree(objective, budget, ascBudget, maxCost)
@@ -588,7 +653,7 @@ local function optimizeTree(objective, budget, ascBudget, maxCost)
 		end
 	end
 	pass(false, false)
-	balanceAttributes(objective, true)
+	balanceAttributes(objective, "refine")
 	pass(true, true)   -- the remaining ascendancy points go to the best ascendancy nodes, even without a measured gain
 	return steps
 end
@@ -683,7 +748,7 @@ function handlers.optimize(req)
 	local supports, compatible = optimizeSupports(req.skill, objective, slots)
 	local steps = optimizeTree(objective, budget, ascBudget, req.max_path or 12)
 	supports = optimizeSupports(req.skill, objective, slots)   -- the tree may change the best supports
-	balanceAttributes(objective, true)                          -- and the supports the attribute requirements
+	balanceAttributes(objective, "refine")                      -- and the supports the attribute requirements
 	build.buildFlag = true
 	pob.frame()
 	local result = summary()

@@ -106,3 +106,14 @@ details summary{cursor:pointer;font-size:12px;color:var(--ink-2)}
 .points-view{margin:0 0 10px}
 #cPoints{width:70px}
 .type-note{margin:-4px 0 10px;font-size:12px;color:var(--ink-2)}
+.heat td.cell{cursor:pointer}
+.heat td.cell:hover,.heat td.cell:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.heat td.picked{outline:3px solid var(--ink);outline-offset:-3px}
+.build-card{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.build-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.build-head h3{margin:0;font-size:16px}
+.build-head .sub{color:var(--ink-2);font-size:12px;flex:1}
+.build-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0}
+.build-facts .fact{display:flex;flex-direction:column}
+.build-facts .k{font-size:11px;color:var(--ink-2)}
+.build-facts b{font-size:16px;font-variant-numeric:tabular-nums}

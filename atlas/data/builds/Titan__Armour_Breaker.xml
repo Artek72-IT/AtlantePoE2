@@ -253,15 +253,14 @@ Implicits: 0
 		</Item>
 		<Item id="3">
 			Rarity: RARE
-Atlas Belt
-Heavy Belt
-Charm Slots: 0
+Atlas Ring
+Gold Ring
 Item Level: 82
-LevelReq: 50
+LevelReq: 40
 Implicits: 0
-+90 to maximum Life
-+40% to Lightning Resistance
-+30 to Strength
++60 to maximum Life
++40% to Cold Resistance
++30 to Intelligence
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
@@ -318,14 +317,15 @@ Implicits: 0
 		</Item>
 		<Item id="7">
 			Rarity: RARE
-Atlas Ring
-Gold Ring
+Atlas Belt
+Heavy Belt
+Charm Slots: 0
 Item Level: 82
-LevelReq: 40
+LevelReq: 50
 Implicits: 0
-+60 to maximum Life
-+40% to Cold Resistance
-+30 to Intelligence
++90 to maximum Life
++40% to Lightning Resistance
++30 to Strength
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
@@ -381,9 +381,9 @@ Implicits: 0
 			<Slot itemId="1" itemPbURL="" name="Boots"/>
 			<Slot itemId="5" itemPbURL="" name="Amulet"/>
 			<Slot itemId="2" itemPbURL="" name="Ring 1"/>
-			<Slot itemId="7" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="3" itemPbURL="" name="Ring 2"/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
-			<Slot itemId="3" itemPbURL="" name="Belt"/>
+			<Slot itemId="7" itemPbURL="" name="Belt"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>

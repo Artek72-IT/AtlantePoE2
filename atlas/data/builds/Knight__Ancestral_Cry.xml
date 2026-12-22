@@ -222,6 +222,53 @@
 	<Items activeItemSet="1" showStatDifferences="true" weaponSet="1">
 		<Item id="1">
 			Rarity: RARE
+Atlas Ring
+Gold Ring
+Item Level: 82
+LevelReq: 40
+Implicits: 0
++60 to maximum Life
++40% to Fire Resistance
++30 to Dexterity
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+		</Item>
+		<Item id="2">
+			Rarity: RARE
+Atlas Ring
+Gold Ring
+Item Level: 82
+LevelReq: 40
+Implicits: 0
++60 to maximum Life
++40% to Cold Resistance
++30 to Intelligence
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+		</Item>
+		<Item id="3">
+			Rarity: RARE
+Atlas Helmet
+Runeforged Grand Visage
+Armour: 113
+Evasion: 103
+Energy Shield: 31
+Runic Ward: 56
+Item Level: 82
+Quality: 0
+LevelReq: 65
+Implicits: 0
++90 to maximum Life
++45% to Fire Resistance
++45% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+		</Item>
+		<Item id="4">
+			Rarity: RARE
 Atlas Body
 Runeforged Grand Regalia
 Armour: 182
@@ -239,7 +286,7 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="2">
+		<Item id="5">
 			Rarity: RARE
 Atlas Gloves
 Runeforged Grand Manchettes
@@ -258,7 +305,7 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="3">
+		<Item id="6">
 			Rarity: RARE
 Atlas Boots
 Runeforged Grand Cuisses
@@ -273,49 +320,6 @@ Implicits: 0
 +80 to maximum Life
 +45% to Cold Resistance
 25% increased Movement Speed
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-		</Item>
-		<Item id="4">
-			Rarity: RARE
-Atlas Ring
-Gold Ring
-Item Level: 82
-LevelReq: 40
-Implicits: 0
-+60 to maximum Life
-+40% to Fire Resistance
-+30 to Dexterity
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-		</Item>
-		<Item id="5">
-			Rarity: RARE
-Atlas Ring
-Gold Ring
-Item Level: 82
-LevelReq: 40
-Implicits: 0
-+60 to maximum Life
-+40% to Cold Resistance
-+30 to Intelligence
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-		</Item>
-		<Item id="6">
-			Rarity: RARE
-Atlas Belt
-Heavy Belt
-Charm Slots: 0
-Item Level: 82
-LevelReq: 50
-Implicits: 0
-+90 to maximum Life
-+40% to Lightning Resistance
-+30 to Strength
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
@@ -341,6 +345,21 @@ Adds 38 to 68 Physical Damage
 		</Item>
 		<Item id="8">
 			Rarity: RARE
+Atlas Belt
+Heavy Belt
+Charm Slots: 0
+Item Level: 82
+LevelReq: 50
+Implicits: 0
++90 to maximum Life
++40% to Lightning Resistance
++30 to Strength
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+		</Item>
+		<Item id="9">
+			Rarity: RARE
 Atlas Amulet
 Gold Amulet
 Item Level: 82
@@ -351,25 +370,6 @@ Implicits: 0
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 		</Item>
-		<Item id="9">
-			Rarity: RARE
-Atlas Helmet
-Runeforged Grand Visage
-Armour: 113
-Evasion: 103
-Energy Shield: 31
-Runic Ward: 56
-Item Level: 82
-Quality: 0
-LevelReq: 65
-Implicits: 0
-+90 to maximum Life
-+45% to Fire Resistance
-+45% to Cold Resistance
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-		</Item>
 		<ItemSet id="1" title="Default" weaponSet="1">
 			<Slot itemId="7" itemPbURL="" name="Weapon 1"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
@@ -377,15 +377,15 @@ Implicits: 0
 			<Slot itemId="0" itemPbURL="" name="Weapon 2"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
-			<Slot itemId="9" itemPbURL="" name="Helmet"/>
-			<Slot itemId="1" itemPbURL="" name="Body Armour"/>
-			<Slot itemId="2" itemPbURL="" name="Gloves"/>
-			<Slot itemId="3" itemPbURL="" name="Boots"/>
-			<Slot itemId="8" itemPbURL="" name="Amulet"/>
-			<Slot itemId="4" itemPbURL="" name="Ring 1"/>
-			<Slot itemId="5" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="3" itemPbURL="" name="Helmet"/>
+			<Slot itemId="4" itemPbURL="" name="Body Armour"/>
+			<Slot itemId="5" itemPbURL="" name="Gloves"/>
+			<Slot itemId="6" itemPbURL="" name="Boots"/>
+			<Slot itemId="9" itemPbURL="" name="Amulet"/>
+			<Slot itemId="1" itemPbURL="" name="Ring 1"/>
+			<Slot itemId="2" itemPbURL="" name="Ring 2"/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
-			<Slot itemId="6" itemPbURL="" name="Belt"/>
+			<Slot itemId="8" itemPbURL="" name="Belt"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>

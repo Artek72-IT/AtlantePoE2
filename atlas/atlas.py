@@ -518,13 +518,17 @@ def export_command(req):
                                                       for s in sets) + f"; {len(reviews)} reviews.")
 
 
+LINK_ALL = 1500
+
+
 def export_points(points, web, kind=""):
     """The page data of one Atlas: atlas_<class>.json (reference), punti<points>_<class>.json (other points) or
     punti<points>-<type>_<class>.json (optimised for a damage type)."""
     rows = load_atlas(points, kind)
-    # poeplanner links only where the page shows builds: the 3 best ascendancies of each skill and the 10 skills in
-    # which each ascendancy does best (share of the best). A link for every combination would take the page data past
-    # the add-on limit (6 MiB); the build command writes the link of any combination.
+    # poeplanner links: for every combination while the Atlas has up to LINK_ALL of them (a click on the grid of the page
+    # opens any build); for a larger Atlas only where the page lists builds, the 3 best ascendancies of each skill and
+    # the 10 skills in which each ascendancy does best, since a link for each of thousands of combinations would take
+    # the page data past the add-on limit (6 MiB). The build command writes the link of any combination.
     by_skill = {}
     for r in rows:
         if r.get("ok"):
@@ -542,6 +546,8 @@ def export_points(points, web, kind=""):
         by_asc.setdefault(key[0], []).append((value, key))
     for items in by_asc.values():
         linked.update(key for _, key in sorted(items, reverse=True)[:10])
+    if len(rows) <= LINK_ALL:
+        linked.update((r["ascendancy"], r["skill"]) for r in rows if r.get("ok"))
     classes = {}
     for r in rows:
         s = r.get("stats") or {}

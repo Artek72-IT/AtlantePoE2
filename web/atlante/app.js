@@ -310,13 +310,56 @@ function renderMap(groups) {
       } else {
         const share = r.d / best;
         td.style.background = `color-mix(in srgb, var(--series-1) ${Math.round(6 + 94 * share * share)}%, var(--surface))`;
-        td.title = `${skill} + ${a}: ${int.format(r.d)} DPS, ${Math.round(100 * share)}% della migliore, EHP ${int.format(r.e)}`;
+        td.title = `${skill} + ${a}: ${int.format(r.d)} DPS, ${Math.round(100 * share)}% della migliore, EHP ${int.format(r.e)}. Clic: la build`;
+        td.className = 'cell';
+        td.tabIndex = 0;
+        if (D.picked === a + '|' + skill) td.classList.add('picked');
+        const pick = () => { D.picked = a + '|' + skill; D.scrollBuild = true; renderMap(bySkill()); };
+        td.addEventListener('click', pick);
+        td.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       }
       tr.append(td);
     }
     body.append(tr);
   }
   $('heat').replaceChildren(skills.length ? table : make('p', 'note', 'Nessuna combinazione calcolata.'));
+  // the build picked in the grid, shown again with the data of the Atlas now chosen
+  const picked = D.picked && D.rows.find(r => r.a + '|' + r.s === D.picked && r.ok);
+  if (picked) {
+    const best = Math.max(...D.rows.filter(r => r.s === picked.s && r.ok).map(r => r.d), 0);
+    showBuild(picked, best > 0 ? Math.round(100 * picked.d / best) : null);
+  } else { $('mapBuild').hidden = true; D.picked = ''; }
+}
+
+// The build of a cell of the grid: numbers, damage types, supports, notables and the passive tree on poeplanner.com.
+function showBuild(r, share) {
+  const box = $('mapBuild');
+  const head = make('div', 'build-head');
+  head.append(make('h3', '', `${r.s} · ${r.a}`), make('span', 'sub', `${r.c}, ${gearName(r.g)}`));
+  const close = make('button', 'link', 'Chiudi');
+  close.type = 'button';
+  close.addEventListener('click', () => { D.picked = ''; box.hidden = true; renderMap(bySkill()); });
+  head.append(close);
+  const facts = make('div', 'build-facts');
+  const fact = (label, value) => { const f = make('div', 'fact'); f.append(make('span', 'k', label), make('b', '', value)); facts.append(f); };
+  fact(D.type ? `DPS ${TYPE_NAMES[D.type]}` : 'DPS', int.format(r.d));
+  if (D.type && r.dd) fact('DPS totale', int.format(r.dd));
+  if (share != null) fact('Rispetto alla migliore', share + '%');
+  fact('EHP', int.format(r.e));
+  fact('Vita', int.format(r.l));
+  if (r.es) fact('Scudo energetico', int.format(r.es));
+  const lines = make('div', 'detail');
+  const row = (label, value) => { lines.append(make('b', '', label + ': ')); typeof value === 'string' ? lines.append(document.createTextNode(value)) : lines.append(value); lines.append(make('br')); };
+  row('Tipi di danno', typeBar(r));
+  row('Supporti', (r.sp || []).join(', ') || '—');
+  row('Notable', (r.n || []).join(', ') || '—');
+  row('Albero e ascendenza su poeplanner', r.pp ? plannerLink(r.pp) : 'link non esportato: il comando build del tool lo scrive');
+  if (r.w) row('Avvisi del calcolo', String(r.w));
+  const review = D.meta?.reviews?.[r.s];
+  if (review) row('Revisione', `${STATUS[review.status] || review.status}: ${review.note}`);
+  box.replaceChildren(head, facts, lines);
+  box.hidden = false;
+  if (D.scrollBuild) { D.scrollBuild = false; box.scrollIntoView({block: 'nearest'}); }
 }
 
 // The poeplanner.com link of a build (passive tree and ascendancy). The frame cannot open other sites: Apri asks the

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
 	<Build ascendClassName="Assassin" characterLevelAutoMode="false" className="Shadow" level="42" mainSocketGroup="1" targetVersion="0_1" viewMode="TREE">
-		<PlayerStat stat="AverageDamage" value="8840.0717345208"/>
-		<PlayerStat stat="AverageBurstDamage" value="8840.0717345208"/>
+		<PlayerStat stat="AverageDamage" value="10059.377616712"/>
+		<PlayerStat stat="AverageBurstDamage" value="10059.377616712"/>
 		<PlayerStat stat="Speed" value="1.9488"/>
 		<PlayerStat stat="PreEffectiveCritChance" value="10"/>
 		<PlayerStat stat="CritChance" value="10"/>
 		<PlayerStat stat="CritMultiplier" value="4.06"/>
 		<PlayerStat stat="HitChance" value="100"/>
-		<PlayerStat stat="TotalDPS" value="17227.531796234"/>
+		<PlayerStat stat="TotalDPS" value="19603.715099448"/>
 		<PlayerStat stat="TotalDot" value="0"/>
 		<PlayerStat stat="TotalDotDPS" value="0"/>
 		<PlayerStat stat="CullingDPS" value="0"/>
 		<PlayerStat stat="ReservationDPS" value="0"/>
-		<PlayerStat stat="CombinedAvg" value="8840.0717345208"/>
-		<PlayerStat stat="AreaOfEffectRadiusMetres" value="2.4"/>
+		<PlayerStat stat="CombinedAvg" value="10059.377616712"/>
+		<PlayerStat stat="AreaOfEffectRadiusMetres" value="1.6"/>
 		<PlayerStat stat="ManaCost" value="0"/>
 		<PlayerStat stat="ManaPercentCost" value="0"/>
 		<PlayerStat stat="ManaPerSecondCost" value="0"/>
@@ -32,30 +32,30 @@
 		<PlayerStat stat="WardPerSecondCost" value="0"/>
 		<PlayerStat stat="RageCost" value="0"/>
 		<PlayerStat stat="SoulCost" value="0"/>
-		<PlayerStat stat="Str" value="67"/>
+		<PlayerStat stat="Str" value="102"/>
 		<PlayerStat stat="ReqStr" value="41"/>
-		<PlayerStat stat="Dex" value="196"/>
+		<PlayerStat stat="Dex" value="161"/>
 		<PlayerStat stat="ReqDex" value="89"/>
 		<PlayerStat stat="Int" value="91"/>
 		<PlayerStat stat="ReqInt" value="89"/>
 		<PlayerStat stat="Devotion" value="0"/>
 		<PlayerStat stat="Tribute" value="0"/>
-		<PlayerStat stat="TotalEHP" value="4037.671213767"/>
-		<PlayerStat stat="PhysicalMaximumHitTaken" value="1999"/>
-		<PlayerStat stat="LightningMaximumHitTaken" value="7007"/>
-		<PlayerStat stat="FireMaximumHitTaken" value="7007"/>
-		<PlayerStat stat="ColdMaximumHitTaken" value="7007"/>
-		<PlayerStat stat="ChaosMaximumHitTaken" value="2368"/>
-		<PlayerStat stat="MainHandAccuracy" value="1635"/>
+		<PlayerStat stat="TotalEHP" value="4193.2531607742"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="2072"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="7268"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="7268"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="7268"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="2459"/>
+		<PlayerStat stat="MainHandAccuracy" value="1393"/>
 		<PlayerStat stat="Nightguard" value="0"/>
 		<PlayerStat stat="ReservedNightguard" value="0"/>
 		<PlayerStat stat="Spirit" value="100"/>
 		<PlayerStat stat="SpiritUnreserved" value="100"/>
 		<PlayerStat stat="SpiritUnreservedPercent" value="100"/>
-		<PlayerStat stat="Life" value="1380"/>
+		<PlayerStat stat="Life" value="1453"/>
 		<PlayerStat stat="Spec:LifeInc" value="5"/>
-		<PlayerStat stat="LifeUnreserved" value="1380"/>
-		<PlayerStat stat="LifeRecoverable" value="1380"/>
+		<PlayerStat stat="LifeUnreserved" value="1453"/>
+		<PlayerStat stat="LifeRecoverable" value="1453"/>
 		<PlayerStat stat="LifeUnreservedPercent" value="100"/>
 		<PlayerStat stat="LifeRegenRecovery" value="0"/>
 		<PlayerStat stat="LifeLeechGainPerHit" value="0"/>
@@ -234,24 +234,22 @@ Implicits: 0
 		</Item>
 		<Item id="2">
 			Rarity: RARE
-Atlas Trap
-Heavy Trap
+Atlas Boots
+Runeforged Grand Cuisses
+Armour: 67
+Evasion: 61
+Energy Shield: 19
+Runic Ward: 53
 Item Level: 82
 Quality: 0
-LevelReq: 77
-Implicits: 2
-Trap Rearm time is 4 seconds
-Traps have 100% Surpassing Chance to Rearm
-120% increased Physical Damage
-Adds 38 to 68 Physical Damage
-12% increased Attack Speed
-+25% to Critical Damage Bonus
+LevelReq: 65
+Implicits: 0
++80 to maximum Life
++45% to Cold Resistance
+25% increased Movement Speed
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
-			<ModRange id="4" range="0.5"/>
-			<ModRange id="5" range="0.5"/>
-			<ModRange id="6" range="0.5"/>
 		</Item>
 		<Item id="3">
 			Rarity: RARE
@@ -267,19 +265,14 @@ Implicits: 0
 		</Item>
 		<Item id="4">
 			Rarity: RARE
-Atlas Helmet
-Runeforged Grand Visage
-Armour: 113
-Evasion: 103
-Energy Shield: 31
-Runic Ward: 56
+Atlas Ring
+Gold Ring
 Item Level: 82
-Quality: 0
-LevelReq: 65
+LevelReq: 40
 Implicits: 0
-+90 to maximum Life
-+45% to Fire Resistance
-+45% to Cold Resistance
++60 to maximum Life
++40% to Cold Resistance
++30 to Intelligence
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
@@ -324,22 +317,24 @@ Implicits: 0
 		</Item>
 		<Item id="7">
 			Rarity: RARE
-Atlas Boots
-Runeforged Grand Cuisses
-Armour: 67
-Evasion: 61
-Energy Shield: 19
-Runic Ward: 53
+Atlas Trap
+Heavy Trap
 Item Level: 82
 Quality: 0
-LevelReq: 65
-Implicits: 0
-+80 to maximum Life
-+45% to Cold Resistance
-25% increased Movement Speed
+LevelReq: 77
+Implicits: 2
+Trap Rearm time is 4 seconds
+Traps have 100% Surpassing Chance to Rearm
+120% increased Physical Damage
+Adds 38 to 68 Physical Damage
+12% increased Attack Speed
++25% to Critical Damage Bonus
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
 		</Item>
 		<Item id="8">
 			Rarity: RARE
@@ -357,32 +352,37 @@ Implicits: 0
 		</Item>
 		<Item id="9">
 			Rarity: RARE
-Atlas Ring
-Gold Ring
+Atlas Helmet
+Runeforged Grand Visage
+Armour: 113
+Evasion: 103
+Energy Shield: 31
+Runic Ward: 56
 Item Level: 82
-LevelReq: 40
+Quality: 0
+LevelReq: 65
 Implicits: 0
-+60 to maximum Life
-+40% to Cold Resistance
-+30 to Intelligence
++90 to maximum Life
++45% to Fire Resistance
++45% to Cold Resistance
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
 		<ItemSet id="1" title="Default" weaponSet="1">
-			<Slot itemId="2" itemPbURL="" name="Weapon 1"/>
+			<Slot itemId="7" itemPbURL="" name="Weapon 1"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
-			<Slot itemId="4" itemPbURL="" name="Helmet"/>
+			<Slot itemId="9" itemPbURL="" name="Helmet"/>
 			<Slot itemId="5" itemPbURL="" name="Body Armour"/>
 			<Slot itemId="6" itemPbURL="" name="Gloves"/>
-			<Slot itemId="7" itemPbURL="" name="Boots"/>
+			<Slot itemId="2" itemPbURL="" name="Boots"/>
 			<Slot itemId="3" itemPbURL="" name="Amulet"/>
 			<Slot itemId="8" itemPbURL="" name="Ring 1"/>
-			<Slot itemId="9" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="4" itemPbURL="" name="Ring 2"/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
 			<Slot itemId="1" itemPbURL="" name="Belt"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
@@ -411,11 +411,11 @@ Implicits: 0
 		<SkillSet id="1">
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemClusterTrap" level="20" nameSpec="Cluster Trap" quality="0" skillId="ClusterTrapThrowPlayer" variantId="ClusterTrap"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityThree" level="1" nameSpec="Pure Brutality" quality="0" skillId="SupportBrutalityPlayerThree" variantId="BrutalitySupportThree"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" variantId="HeftSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemCloseCombatTwo" level="1" nameSpec="Close Combat II" quality="0" skillId="SupportCloseCombatPlayerTwo" variantId="CloseCombatSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemDelayedReaction" level="1" nameSpec="Delayed Reaction" quality="0" skillId="SupportDelayedReactionPlayer" variantId="DelayedReactionSupport"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemDecelerationTwo" level="1" nameSpec="Heavy Projectiles II" quality="0" skillId="SupportProjectileDecelerationPlayerTwo" variantId="ProjectileDecelerationSupportTwo"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="false" slot="Weapon 1" source="Default Attack">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemShrapnelTrap" level="11" nameSpec="Shrapnel Trap" quality="0" skillId="ShrapnelTrapThrowPlayer" variantId="ShrapnelTrap"/>
@@ -429,7 +429,7 @@ Implicits: 0
 			</URL>
 			<Sockets/>
 			<Overrides>
-				<AttributeOverride dexNodes="4203,8975,12253,14262,14267,14658,15671,17248,21746,24647,26598,27705,30555,32701,41017,42736,43691,48116,48773,53960,55342,56045,60685,61196" intNodes="2582" strNodes=""/>
+				<AttributeOverride dexNodes="17248,21746,24647,26598,27705,30555,32701,41017,42736,43691,48116,48773,53960,55342,56045,60685,61196" intNodes="2582" strNodes="4203,8975,12253,14262,14267,14658,15671"/>
 			</Overrides>
 		</Spec>
 	</Tree>

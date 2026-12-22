@@ -36,32 +36,32 @@
 		<PlayerStat stat="WardPerSecondCost" value="0"/>
 		<PlayerStat stat="RageCost" value="0"/>
 		<PlayerStat stat="SoulCost" value="0"/>
-		<PlayerStat stat="Str" value="186"/>
+		<PlayerStat stat="Str" value="191"/>
 		<PlayerStat stat="ReqStr" value="163"/>
-		<PlayerStat stat="Dex" value="147"/>
+		<PlayerStat stat="Dex" value="142"/>
 		<PlayerStat stat="ReqDex" value="41"/>
 		<PlayerStat stat="Int" value="67"/>
 		<PlayerStat stat="ReqInt" value="41"/>
 		<PlayerStat stat="Devotion" value="0"/>
 		<PlayerStat stat="Tribute" value="0"/>
-		<PlayerStat stat="TotalEHP" value="6681.1924550004"/>
-		<PlayerStat stat="PhysicalMaximumHitTaken" value="3057"/>
-		<PlayerStat stat="LightningMaximumHitTaken" value="10494"/>
-		<PlayerStat stat="FireMaximumHitTaken" value="10494"/>
-		<PlayerStat stat="ColdMaximumHitTaken" value="10583"/>
-		<PlayerStat stat="ChaosMaximumHitTaken" value="3576"/>
-		<PlayerStat stat="MainHandAccuracy" value="1416"/>
+		<PlayerStat stat="TotalEHP" value="6706.8803672706"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="3069"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="10533"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="10533"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="10622"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="3590"/>
+		<PlayerStat stat="MainHandAccuracy" value="1386"/>
 		<PlayerStat stat="Nightguard" value="0"/>
 		<PlayerStat stat="ReservedNightguard" value="0"/>
 		<PlayerStat stat="Spirit" value="100"/>
 		<PlayerStat stat="SpiritUnreserved" value="100"/>
 		<PlayerStat stat="SpiritUnreservedPercent" value="100"/>
-		<PlayerStat stat="Life" value="2362"/>
+		<PlayerStat stat="Life" value="2373"/>
 		<PlayerStat stat="Spec:LifeInc" value="11"/>
-		<PlayerStat stat="LifeUnreserved" value="2362"/>
-		<PlayerStat stat="LifeRecoverable" value="2362"/>
+		<PlayerStat stat="LifeUnreserved" value="2373"/>
+		<PlayerStat stat="LifeRecoverable" value="2373"/>
 		<PlayerStat stat="LifeUnreservedPercent" value="100"/>
-		<PlayerStat stat="LifeRegenRecovery" value="11.8"/>
+		<PlayerStat stat="LifeRegenRecovery" value="11.9"/>
 		<PlayerStat stat="LifeLeechGainRate" value="0"/>
 		<PlayerStat stat="LifeLeechAmountTotal" value="0"/>
 		<PlayerStat stat="LifeLeechDuration" value="1"/>
@@ -222,6 +222,25 @@
 	<Items activeItemSet="1" showStatDifferences="true" weaponSet="1">
 		<Item id="1">
 			Rarity: RARE
+Atlas Mace
+Massive Greathammer
+Item Level: 82
+Quality: 0
+LevelReq: 77
+Implicits: 0
+120% increased Physical Damage
+Adds 38 to 68 Physical Damage
+12% increased Attack Speed
++25% to Critical Damage Bonus
++2 to Level of all Melee Skills
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="2">
+			Rarity: RARE
 Atlas Amulet
 Gold Amulet
 Item Level: 82
@@ -232,7 +251,7 @@ Implicits: 0
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 		</Item>
-		<Item id="2">
+		<Item id="3">
 			Rarity: RARE
 Atlas Helmet
 Runeforged Grand Visage
@@ -251,7 +270,22 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="3">
+		<Item id="4">
+			Rarity: RARE
+Atlas Belt
+Heavy Belt
+Charm Slots: 0
+Item Level: 82
+LevelReq: 50
+Implicits: 0
++90 to maximum Life
++40% to Lightning Resistance
++30 to Strength
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+		</Item>
+		<Item id="5">
 			Rarity: RARE
 Atlas Body
 Runeforged Grand Regalia
@@ -270,7 +304,7 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="4">
+		<Item id="6">
 			Rarity: RARE
 Atlas Gloves
 Runeforged Grand Manchettes
@@ -289,7 +323,7 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="5">
+		<Item id="7">
 			Rarity: RARE
 Atlas Boots
 Runeforged Grand Cuisses
@@ -308,7 +342,7 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="6">
+		<Item id="8">
 			Rarity: RARE
 Atlas Ring
 Gold Ring
@@ -322,7 +356,7 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="7">
+		<Item id="9">
 			Rarity: RARE
 Atlas Ring
 Gold Ring
@@ -336,56 +370,22 @@ Implicits: 0
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="8">
-			Rarity: RARE
-Atlas Belt
-Heavy Belt
-Charm Slots: 0
-Item Level: 82
-LevelReq: 50
-Implicits: 0
-+90 to maximum Life
-+40% to Lightning Resistance
-+30 to Strength
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-		</Item>
-		<Item id="9">
-			Rarity: RARE
-Atlas Mace
-Massive Greathammer
-Item Level: 82
-Quality: 0
-LevelReq: 77
-Implicits: 0
-120% increased Physical Damage
-Adds 38 to 68 Physical Damage
-12% increased Attack Speed
-+25% to Critical Damage Bonus
-+2 to Level of all Melee Skills
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-			<ModRange id="4" range="0.5"/>
-			<ModRange id="5" range="0.5"/>
-		</Item>
 		<ItemSet id="1" title="Default" weaponSet="1">
-			<Slot itemId="9" itemPbURL="" name="Weapon 1"/>
+			<Slot itemId="1" itemPbURL="" name="Weapon 1"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
-			<Slot itemId="2" itemPbURL="" name="Helmet"/>
-			<Slot itemId="3" itemPbURL="" name="Body Armour"/>
-			<Slot itemId="4" itemPbURL="" name="Gloves"/>
-			<Slot itemId="5" itemPbURL="" name="Boots"/>
-			<Slot itemId="1" itemPbURL="" name="Amulet"/>
-			<Slot itemId="6" itemPbURL="" name="Ring 1"/>
-			<Slot itemId="7" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="3" itemPbURL="" name="Helmet"/>
+			<Slot itemId="5" itemPbURL="" name="Body Armour"/>
+			<Slot itemId="6" itemPbURL="" name="Gloves"/>
+			<Slot itemId="7" itemPbURL="" name="Boots"/>
+			<Slot itemId="2" itemPbURL="" name="Amulet"/>
+			<Slot itemId="8" itemPbURL="" name="Ring 1"/>
+			<Slot itemId="9" itemPbURL="" name="Ring 2"/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
-			<Slot itemId="8" itemPbURL="" name="Belt"/>
+			<Slot itemId="4" itemPbURL="" name="Belt"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
@@ -433,7 +433,7 @@ Adds 38 to 68 Physical Damage
 			</URL>
 			<Sockets/>
 			<Overrides>
-				<AttributeOverride dexNodes="4527,10100,13397,16725,16845,22928,23307,27373,38323,52298,54811,57703,59945" intNodes="" strNodes=""/>
+				<AttributeOverride dexNodes="10100,13397,16725,16845,22928,23307,27373,38323,52298,54811,57703,59945" intNodes="" strNodes="4527"/>
 			</Overrides>
 		</Spec>
 	</Tree>
